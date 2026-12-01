@@ -1,13 +1,20 @@
 # Builds the site image and pushes it to GitHub's container registry, then
-# deploys it to the K3s cluster (portfolio-staging.avlis.dev) by committing the
-# new tag to wongywrongy/homelab-ansible, where Argo CD picks it up. Separate
-# from the webhook deploy in deploy/, which rebuilds on the host itself and does
-# not use this image.
+# deploys it to the K3s cluster by committing the new tag to
+# wongywrongy/homelab-ansible, where Argo CD picks it up. One commit sets the tag
+# for both copies there: staging (kubernetes/portfolio) and production
+# (kubernetes/portfolio-prod). Separate from the webhook deploy in deploy/, which
+# rebuilds on the host itself and does not use this image.
+#
+# Also runs daily at 06:00 UTC to refresh the activity graph, like the host's
+# wongworks-refresh.timer. A daily build is tagged <sha>-r<run id>, so the tag
+# changes and the pods roll even when the commit has not.
 name: image
 
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: "0 6 * * *"
   workflow_dispatch:
 
 permissions:
@@ -23,6 +30,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # Push and manual runs deploy <sha>; the daily run deploys <sha>-r<run id>.
+      - name: Pick the tag
+        id: tag
+        env:
+          EVENT: ${{ github.event_name }}
+          SHA: ${{ github.sha }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          if [ "$EVENT" = schedule ]; then tag="${SHA}-r${RUN_ID}"; else tag="$SHA"; fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
 
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
 
@@ -42,15 +60,15 @@ jobs:
           push: true
           provenance: false
           tags: |
-            ghcr.io/wongywrongy/kyw-portfolio:${{ github.sha }}
+            ghcr.io/wongywrongy/kyw-portfolio:${{ steps.tag.outputs.tag }}
             ghcr.io/wongywrongy/kyw-portfolio:latest
           # Mounted for `npm run build` only (the activity graph); never
           # stored in an image layer.
           secrets: |
             github_token=${{ secrets.GITHUB_TOKEN }}
 
-      # Deploy: point kubernetes/portfolio/deployment.yaml in homelab-ansible at
-      # this image. Argo CD rolls it out. The key is a deploy key with write
+      # Deploy: point both deployment.yaml files in homelab-ansible at this
+      # image. Argo CD rolls it out. The key is a deploy key with write
       # access to that repo only (create-deploy-key.sh there). To roll back,
       # revert the commit this makes in homelab-ansible.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -63,20 +81,27 @@ jobs:
       - name: Commit the new image tag to homelab-ansible
         working-directory: homelab-ansible
         env:
-          IMAGE: ghcr.io/wongywrongy/kyw-portfolio:${{ github.sha }}
+          IMAGE: ghcr.io/wongywrongy/kyw-portfolio:${{ steps.tag.outputs.tag }}
           SHA: ${{ github.sha }}
+          EVENT: ${{ github.event_name }}
         run: |
-          file=kubernetes/portfolio/deployment.yaml
-          sed -i -E "s#(image: )ghcr\.io/wongywrongy/kyw-portfolio:[0-9a-f]{40}#\1${IMAGE}#" "$file"
+          files="kubernetes/portfolio/deployment.yaml kubernetes/portfolio-prod/deployment.yaml"
+          for f in $files; do
+            sed -i -E "s#(image: )ghcr\.io/wongywrongy/kyw-portfolio:[0-9a-f]{40}(-r[0-9]+)?\$#\1${IMAGE}#" "$f"
+            # Each file must now name this image exactly once.
+            [ "$(grep -c "image: ${IMAGE}\$" "$f")" = 1 ]
+          done
           if git diff --quiet; then
             echo "Already on ${IMAGE}; nothing to commit."
             exit 0
           fi
-          # Exactly one line may change.
-          [ "$(git diff --numstat | awk '{print $1+$2}')" = 2 ]
+          # Exactly one line per file may change, and nothing else.
+          [ "$(git diff --numstat | awk '{s+=$1+$2} END {print s}')" -le 4 ]
+          [ -z "$(git diff --name-only | grep -v -x -e kubernetes/portfolio/deployment.yaml -e kubernetes/portfolio-prod/deployment.yaml)" ]
+          if [ "$EVENT" = schedule ]; then msg="Refresh portfolio ${SHA:0:12}"; else msg="Deploy portfolio ${SHA:0:12}"; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -qam "Deploy portfolio ${SHA:0:12}" \
+          git commit -qam "$msg" \
             -m "https://github.com/wongywrongy/kyw-portfolio/commit/${SHA}"
           for i in 1 2 3; do
             git push origin HEAD:main && exit 0
