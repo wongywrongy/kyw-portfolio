@@ -1,8 +1,8 @@
 # Builds the site image and pushes it to GitHub's container registry, then
 # deploys it to the K3s cluster by committing the new tag to
 # wongywrongy/homelab-ansible, where Argo CD picks it up. One commit sets the tag
-# for both copies there: staging (kubernetes/portfolio) and production
-# (kubernetes/portfolio-prod). Separate from the webhook deploy in deploy/, which
+# for both copies there: staging (kubernetes/apps/portfolio) and production
+# (kubernetes/apps/portfolio-prod). Separate from the webhook deploy in deploy/, which
 # rebuilds on the host itself and does not use this image.
 #
 # Also runs daily at 06:00 UTC to refresh the activity graph, like the host's
@@ -85,7 +85,7 @@ jobs:
           SHA: ${{ github.sha }}
           EVENT: ${{ github.event_name }}
         run: |
-          files="kubernetes/portfolio/deployment.yaml kubernetes/portfolio-prod/deployment.yaml"
+          files="kubernetes/apps/portfolio/deployment.yaml kubernetes/apps/portfolio-prod/deployment.yaml"
           for f in $files; do
             sed -i -E "s#(image: )ghcr\.io/wongywrongy/kyw-portfolio:[0-9a-f]{40}(-r[0-9]+)?\$#\1${IMAGE}#" "$f"
             # Each file must now name this image exactly once.
@@ -97,7 +97,7 @@ jobs:
           fi
           # Exactly one line per file may change, and nothing else.
           [ "$(git diff --numstat | awk '{s+=$1+$2} END {print s}')" -le 4 ]
-          [ -z "$(git diff --name-only | grep -v -x -e kubernetes/portfolio/deployment.yaml -e kubernetes/portfolio-prod/deployment.yaml)" ]
+          [ -z "$(git diff --name-only | grep -v -x -e kubernetes/apps/portfolio/deployment.yaml -e kubernetes/apps/portfolio-prod/deployment.yaml)" ]
           if [ "$EVENT" = schedule ]; then msg="Refresh portfolio ${SHA:0:12}"; else msg="Deploy portfolio ${SHA:0:12}"; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
