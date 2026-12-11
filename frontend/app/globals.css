@@ -11,8 +11,7 @@
   --text-4: #767676;
   --tree-line: #a3a3a3;
   --bracket: rgba(0, 0, 0, 0.3);
-  --veil-from: rgba(255, 255, 255, 0.3);
-  --veil-to: rgba(0, 0, 0, 0.35);
+  --veil: rgba(245, 245, 245, 0.82);
   --card: #fafafa;
   --card-border: #ebebeb;
   /* Glass surface for every card: translucent over the dot field, hairline
@@ -60,8 +59,7 @@
   --text-4: #7f7f7f;
   --tree-line: #5c5c5c;
   --bracket: rgba(255, 255, 255, 0.28);
-  --veil-from: rgba(0, 0, 0, 0.25);
-  --veil-to: rgba(0, 0, 0, 0.72);
+  --veil: rgba(0, 0, 0, 0.74);
   --card: #0c0c0c;
   --card-border: #1a1a1a;
   --surface: rgba(255, 255, 255, 0.03);
@@ -943,7 +941,7 @@ a.card:focus-visible {
   color: var(--text-3);
 }
 
-/* Reader pane: an entry opened like a file in a terminal, on the right. */
+/* Reader: an entry opened like a file in a terminal window, centred. */
 @keyframes veil-in {
   from {
     opacity: 0;
@@ -952,12 +950,15 @@ a.card:focus-visible {
     opacity: 1;
   }
 }
+/* The window opens from its middle line outward, like a screen switching on. */
 @keyframes pane-in {
   from {
-    transform: translateX(100%);
+    opacity: 0.4;
+    clip-path: inset(50% -12px);
   }
   to {
-    transform: none;
+    opacity: 1;
+    clip-path: inset(-12px);
   }
 }
 @keyframes line-in {
@@ -985,21 +986,42 @@ a.card:focus-visible {
   inset: 0;
   z-index: 20;
   display: flex;
-  justify-content: flex-end;
-  background: linear-gradient(90deg, var(--veil-from), var(--veil-to));
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--veil);
   animation: veil-in 180ms ease both;
 }
 .pane {
   display: flex;
   flex-direction: column;
+  position: relative;
   width: 100%;
-  max-width: 460px;
-  height: 100%;
-  border-left: 1px solid var(--accent);
+  max-width: 560px;
+  max-height: 100%;
+  border: 1px solid var(--tree-line);
   background-color: var(--bg);
   background-image: radial-gradient(var(--dot) 1px, transparent 1px);
   background-size: 10px 10px;
-  animation: pane-in 300ms var(--ease-out) both;
+  animation: pane-in 260ms var(--ease-out) both;
+}
+/* Accent corner marks just outside the window, like the ones on blog covers. */
+.pane::before {
+  content: '';
+  position: absolute;
+  inset: -7px;
+  pointer-events: none;
+  --c: var(--accent);
+  background:
+    linear-gradient(var(--c), var(--c)) top left / 14px 1px,
+    linear-gradient(var(--c), var(--c)) top left / 1px 14px,
+    linear-gradient(var(--c), var(--c)) top right / 14px 1px,
+    linear-gradient(var(--c), var(--c)) top right / 1px 14px,
+    linear-gradient(var(--c), var(--c)) bottom left / 14px 1px,
+    linear-gradient(var(--c), var(--c)) bottom left / 1px 14px,
+    linear-gradient(var(--c), var(--c)) bottom right / 14px 1px,
+    linear-gradient(var(--c), var(--c)) bottom right / 1px 14px;
+  background-repeat: no-repeat;
 }
 .pane:focus-visible {
   outline: none;
@@ -1045,9 +1067,9 @@ a.card:focus-visible {
 }
 .pane-body {
   flex: 1;
-  min-height: 0;
+  min-height: 200px;
   overflow: auto;
-  padding: 28px 24px 24px 20px;
+  padding: 28px 24px 32px 20px;
 }
 .pane-line {
   display: flex;

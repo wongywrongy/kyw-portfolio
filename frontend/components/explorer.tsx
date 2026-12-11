@@ -151,7 +151,7 @@ export function Explorer({ work, folders }: { work: Job[]; folders: Folder[] }) 
                           title: p.name,
                           rows: [
                             { key: 'info', value: folder.name, tone: 'accent' },
-                            ...p.awards.map((a) => ({ key: 'award', value: `★ ${a}`, tone: 'warm' as const })),
+                            ...p.awards.map((a) => ({ key: 'award', value: a, tone: 'warm' as const })),
                             ...(p.stack.length ? [{ key: 'tags', value: p.stack.join(', ') }] : []),
                           ],
                           body: p.description,
@@ -168,7 +168,7 @@ export function Explorer({ work, folders }: { work: Job[]; folders: Folder[] }) 
                             <span className="leaf-name">
                               <Decode text={p.name} />
                             </span>
-                            {p.awards[0] && <span className="leaf-award">★ {p.awards[0].split(',')[0]}</span>}
+                            {p.awards[0] && <span className="leaf-award">[{p.awards[0].split(',')[0]}]</span>}
                             <span className="leaf-go" aria-hidden="true">
                               details →
                             </span>
@@ -195,8 +195,8 @@ export function Explorer({ work, folders }: { work: Job[]; folders: Folder[] }) 
 }
 
 /**
- * The reader pane: one entry opened like a file in a terminal, sliding in
- * from the right. Esc, the [esc] button or a click outside closes it.
+ * The reader: one entry opened like a file in a terminal window in the middle
+ * of the page. Esc, the [esc] button or a click outside closes it.
  */
 function Reader({ detail, onClose }: { detail: Detail; onClose: () => void }) {
   const pane = useRef<HTMLDivElement>(null)
