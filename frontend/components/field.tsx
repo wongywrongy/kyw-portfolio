@@ -31,6 +31,35 @@ type Side = { c: number; r: number; warm: boolean; a: number; period: number; ph
 
 const pick = () => BITS[Math.floor(Math.random() * BITS.length)]
 
+/**
+ * The box around what is actually drawn inside an element: its text and
+ * icons, not its full width. A row button spans the whole column, so its own
+ * box would put the halo far past where the words end.
+ */
+function inkBox(el: Element) {
+  let left = Infinity
+  let top = Infinity
+  let right = -Infinity
+  let bottom = -Infinity
+  const add = (r: DOMRect) => {
+    if (r.width === 0 || r.height === 0) return
+    left = Math.min(left, r.left)
+    top = Math.min(top, r.top)
+    right = Math.max(right, r.right)
+    bottom = Math.max(bottom, r.bottom)
+  }
+  const range = document.createRange()
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT)
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    // Skip decoration: tree lines, hover hints and other hidden text.
+    if (!node.nodeValue?.trim() || node.parentElement?.closest('[aria-hidden="true"]')) continue
+    range.selectNodeContents(node)
+    for (const r of range.getClientRects()) add(r)
+  }
+  for (const media of el.querySelectorAll('svg, img')) add(media.getBoundingClientRect())
+  return left === Infinity ? el.getBoundingClientRect() : { left, top, right, bottom }
+}
+
 export function Field({ wave = false }: { wave?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null)
 
@@ -201,7 +230,7 @@ export function Field({ wave = false }: { wave?: boolean }) {
         if (!target) focus = null
       }
       if (target) {
-        const b = target.getBoundingClientRect()
+        const b = inkBox(target)
         focus = { x0: b.left - 6, y0: b.top + sy - 6, x1: b.right + 6, y1: b.bottom + sy + 6 }
       }
       if (wave && !still) {
