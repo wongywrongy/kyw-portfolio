@@ -57,13 +57,15 @@ content:
       - { name: logo, label: Logo, type: image, description: Optional. Square images look best. }
 
   - name: projects
-    label: Projects
+    label: Experience
     type: file
     path: frontend/content/projects.json
     format: json
     list: true
     fields:
       - { name: name, label: Name, type: string, required: true }
+      - { name: category, label: Folder, type: string, description: 'The folder it is listed under on the homepage, e.g. products, hackathons, infra, open-source. Folders appear in the order they are first used.' }
       - { name: description, label: Description, type: text, required: true }
+      - { name: awards, label: Awards, type: string, list: true, description: 'e.g. 2nd place, SF Hacks 2026. The first one shows as a star beside the name.' }
       - { name: stack, label: Stack, type: string, list: true }
       - { name: href, label: Link, type: string, description: 'Empty, a full https:// URL, or a site path like /blog/my-post' }

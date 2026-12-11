@@ -1,51 +1,7 @@
 [
   {
-    "name": "Sudo-KO (CalHacks 13.0)",
-    "description": "Cybersecurity simulation testing platform for large orchestrated systems.",
-    "stack": [
-      "TypeScript",
-      "React",
-      "SpacetimeDB",
-      "Bitdeer AI"
-    ],
-    "href": "https://calhacks130-mjcc-kp697po4l-wongywrongys-projects.vercel.app/"
-  },
-  {
-    "name": "CommonGround (SFHacks 26)",
-    "description": "Group tenant screening for shared rentals. 2nd place at SF Hacks 2026.",
-    "stack": [
-      "React",
-      "Express",
-      "MongoDB",
-      "Gemini",
-      "CRS Credit API"
-    ],
-    "href": "https://sfhacks26.vercel.app/"
-  },
-  {
-    "name": "SpecCheck (Nebius x NVIDIA Global AI Hackathon)",
-    "description": "AI submittal reviewer that checks construction product sheets against the spec and tells you what to send instead.",
-    "stack": [
-      "Python",
-      "React",
-      "NVIDIA Nemotron",
-      "Nebius AI Cloud",
-      "Tavily"
-    ]
-  },
-  {
-    "name": "Rally (PayPal AI Hackathon)",
-    "description": "A marketplace where AI shop agents bid for your order, capped at the price you approved in PayPal.",
-    "stack": [
-      "Python",
-      "React",
-      "Paypal API",
-      "Render",
-      "Multi Agent Systems"
-    ]
-  },
-  {
     "name": "Yunavero",
+    "category": "products",
     "description": "Tournament operations software for badminton, used for events between SJSU, UC Berkeley, UCSC and Stanford.",
     "stack": [
       "OR-Tools",
@@ -58,7 +14,64 @@
     "href": "https://yunavero.com"
   },
   {
+    "name": "Sudo-KO",
+    "category": "hackathons",
+    "description": "Cybersecurity simulation testing platform for large orchestrated systems. Cal Hacks 13.0.",
+    "awards": [
+      "1st place, cybersecurity challenge, Cal Hacks 13.0",
+      "7th place, Scrabble bot tournament, Cal Hacks 13.0"
+    ],
+    "stack": [
+      "TypeScript",
+      "React",
+      "SpacetimeDB",
+      "Bitdeer AI"
+    ],
+    "href": "https://calhacks130-mjcc-kp697po4l-wongywrongys-projects.vercel.app/"
+  },
+  {
+    "name": "CommonGround",
+    "category": "hackathons",
+    "description": "Group tenant screening for shared rentals. SF Hacks 2026.",
+    "awards": [
+      "2nd place, SF Hacks 2026"
+    ],
+    "stack": [
+      "React",
+      "Express",
+      "MongoDB",
+      "Gemini",
+      "CRS Credit API"
+    ],
+    "href": "https://sfhacks26.vercel.app/"
+  },
+  {
+    "name": "SpecCheck",
+    "category": "hackathons",
+    "description": "AI submittal reviewer that checks construction product sheets against the spec and tells you what to send instead. Nebius x NVIDIA Global AI Hackathon.",
+    "stack": [
+      "Python",
+      "React",
+      "NVIDIA Nemotron",
+      "Nebius AI Cloud",
+      "Tavily"
+    ]
+  },
+  {
+    "name": "Rally",
+    "category": "hackathons",
+    "description": "A marketplace where AI shop agents bid for your order, capped at the price you approved in PayPal. PayPal AI Hackathon.",
+    "stack": [
+      "Python",
+      "React",
+      "Paypal API",
+      "Render",
+      "Multi Agent Systems"
+    ]
+  },
+  {
     "name": "Homelab",
+    "category": "infra",
     "description": "Three-node home and office infrastructure. Hosts services for multiple users and local AI inference.",
     "stack": [
       "Docker",
@@ -70,6 +83,7 @@
   },
   {
     "name": "Debian",
+    "category": "open-source",
     "description": "Triaged FFmpeg package bugs across x86 and ARM for Debian maintainers.",
     "stack": [
       "C",

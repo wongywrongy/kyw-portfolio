@@ -3,20 +3,36 @@ import { validateHrefs } from '@/lib/href'
 
 export type Project = {
   name: string
+  /** The folder it is listed under on the homepage. */
+  category: string
   description: string
-  stack?: string[]
+  awards: string[]
+  stack: string[]
   href?: string
 }
 
 const str = (v: unknown) => (typeof v === 'string' ? v : '')
+const list = (v: unknown) => (Array.isArray(v) ? v.map(str).filter(Boolean) : [])
 
 // Edit projects.json (or in Pages CMS). Read loosely so an empty field saved
 // as null or left out never breaks the build.
 export const projects: Project[] = (data as Record<string, unknown>[]).map((p) => ({
   name: str(p.name),
+  category: str(p.category).trim().toLowerCase().replace(/\s+/g, '-') || 'misc',
   description: str(p.description),
+  awards: list(p.awards),
   href: str(p.href),
-  stack: Array.isArray(p.stack) ? p.stack.map(str).filter(Boolean) : [],
+  stack: list(p.stack),
 }))
 
 validateHrefs('content/projects.json', projects)
+
+export type Folder = { name: string; items: Project[] }
+
+/** Projects grouped by folder, folders in the order they first appear. */
+export const folders: Folder[] = projects.reduce<Folder[]>((out, p) => {
+  const folder = out.find((f) => f.name === p.category)
+  if (folder) folder.items.push(p)
+  else out.push({ name: p.category, items: [p] })
+  return out
+}, [])

@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { formatShortDate, type Post } from '@/lib/posts'
 import { PostArt } from '@/components/post-art'
+import { Decode } from '@/components/decode'
 import { hash } from '@/lib/prng'
 
 /** A made-up tracking readout for the hover frame, fixed per post: "07 +0.41 −0.12". */
@@ -13,8 +14,7 @@ function coord(slug: string): string {
   return `${String(h % 24).padStart(2, '0')} ${n(4)} ${n(12)}`
 }
 
-const RAIL_SHOWN = 5
-const STRIP_SHOWN = 6
+const COLUMN_SHOWN = 3
 
 /** One post as a card: same-size image, date, title, optional summary. */
 export function PostCard({ post, summary }: { post: Post; summary: boolean }) {
@@ -33,62 +33,43 @@ export function PostCard({ post, summary }: { post: Post; summary: boolean }) {
 }
 
 /**
- * Desktop (1360px and up): the blog floats in the right margin beside the
- * main column, every post as the same card. Its heading mirrors the main
- * column's: rule, title, square. Hidden below 1360px, where BlogStrip shows.
+ * The homepage blog column: newest posts as a photo, date and title. Beside
+ * Work and Experience on wide screens, a grid under them on narrow ones.
  */
-export function BlogRail({ posts, index }: { posts: Post[]; index: number }) {
+export function BlogColumn({ posts }: { posts: Post[] }) {
   if (posts.length === 0) return null
-  const shown = posts.slice(0, RAIL_SHOWN)
 
   return (
-    <aside aria-label="Blog" className="rail fade-up" style={{ '--i': index } as React.CSSProperties}>
+    <section aria-label="Blog">
       <div className="section-head">
         <span className="section-rule section-rule-r" />
-        <h2>Blog</h2>
+        <h2>
+          <Decode text="Blog" load delay={840} />
+        </h2>
         <span className="section-mark" style={{ background: 'var(--accent)' }} />
       </div>
-      <ul className="rail-posts">
-        {shown.map((post) => (
+      <ul className="covers">
+        {posts.slice(0, COLUMN_SHOWN).map((post) => (
           <li key={post.slug}>
-            <PostCard post={post} summary />
+            <Link href={`/blog/${post.slug}`} className="cover">
+              <span className="cover-frame">
+                <PostArt slug={post.slug} cover={post.image} cols={30} rows={17} count={36} className="cover-art" />
+                <span className="cover-marks" aria-hidden="true" />
+              </span>
+              <span className="cover-meta">
+                {formatShortDate(post.date)} · {post.readingTime} min read
+              </span>
+              <span className="cover-title">
+                <Decode text={post.title} />
+              </span>
+              {post.summary && <span className="cover-summary">{post.summary}</span>}
+            </Link>
           </li>
         ))}
       </ul>
-      {posts.length > RAIL_SHOWN && (
-        <Link href="/blog" className="link rail-more">
-          All posts →
-        </Link>
-      )}
-    </aside>
-  )
-}
-
-/**
- * Phones and tablets (below 1360px): a row of post cards right under the
- * links that scrolls sideways, so the blog is on the first screen instead of
- * after Projects. The next card peeks in to show there is more.
- */
-export function BlogStrip({ posts }: { posts: Post[] }) {
-  if (posts.length === 0) return null
-
-  return (
-    <section aria-label="Blog" className="blog-strip">
-      <div className="section-head strip-head">
-        <span className="section-mark" style={{ background: 'var(--accent)' }} />
-        <h2>Blog</h2>
-        <span className="section-rule" />
-        <Link href="/blog" className="strip-all">
-          All posts →
-        </Link>
-      </div>
-      <ul className="strip">
-        {posts.slice(0, STRIP_SHOWN).map((post) => (
-          <li key={post.slug}>
-            <PostCard post={post} summary={false} />
-          </li>
-        ))}
-      </ul>
+      <Link href="/blog" className="covers-all">
+        <Decode text="All posts →" />
+      </Link>
     </section>
   )
 }

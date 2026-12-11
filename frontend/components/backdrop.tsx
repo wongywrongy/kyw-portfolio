@@ -1,17 +1,16 @@
-import { FlickerBand } from '@/components/flicker-band'
-import { Flock } from '@/components/flock'
+import { Field } from '@/components/field'
 
 /**
- * The dot field and flicker band behind every page. Goes first inside `.page`.
- * With `flock` (the homepage) pixel creatures fly across the band.
+ * The dot field and grid band behind every page. Goes first inside `.page`.
+ * With `wave` (the homepage) a slow diagonal wave of characters crosses the page.
  */
-export function Backdrop({ flock = false }: { flock?: boolean }) {
+export function Backdrop({ wave = false }: { wave?: boolean }) {
   return (
     <>
       {/* Dots come first so the band paints over them where the two cross-fade. */}
       <div className="dots" aria-hidden="true" />
-      <FlickerBand />
-      {flock && <Flock />}
+      <div className="band" aria-hidden="true" />
+      <Field wave={wave} />
     </>
   )
 }
