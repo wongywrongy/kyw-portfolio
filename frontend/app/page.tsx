@@ -1,27 +1,47 @@
 import Link from 'next/link'
 import { site } from '@/content/site'
 import { work } from '@/content/work'
-import { projects } from '@/content/projects'
+import { folders } from '@/content/projects'
 import { getPosts } from '@/lib/posts'
 import { Backdrop } from '@/components/backdrop'
-import { ActivityCard } from '@/components/activity'
-import { Section } from '@/components/section'
-import { BlogRail, BlogStrip } from '@/components/blog-rail'
+import { BlogColumn } from '@/components/blog-rail'
+import { Decode } from '@/components/decode'
+import { Explorer } from '@/components/explorer'
+import { SocialLinks, type SocialLink } from '@/components/social-links'
+import { JsonLd, person } from '@/lib/jsonld'
 
 export default function Home() {
   const posts = getPosts()
-  const links = [
-    site.links.email && { label: 'Email', href: `mailto:${site.links.email}` },
-    site.links.github && { label: 'GitHub', href: site.links.github },
-    site.links.linkedin && { label: 'LinkedIn', href: site.links.linkedin },
-    site.links.resume && { label: 'Resume', href: site.links.resume },
-  ].filter((l): l is { label: string; href: string } => Boolean(l))
+  // The last path segment of a profile URL is the handle shown beside its label.
+  const handle = (url: string) => url.replace(/[?#].*$/, '').split('/').filter(Boolean).pop()
+  const links: SocialLink[] = [
+    ...(site.links.email ? [{ label: 'Email', href: `mailto:${site.links.email}`, handle: site.links.email }] : []),
+    ...(site.links.github ? [{ label: 'GitHub', href: site.links.github, handle: handle(site.links.github) }] : []),
+    ...(site.links.linkedin ? [{ label: 'LinkedIn', href: site.links.linkedin, handle: handle(site.links.linkedin) }] : []),
+    ...(site.links.resume ? [{ label: 'Resume', href: site.links.resume, handle: 'PDF' }] : []),
+  ]
 
   return (
     <div className="page">
-      <Backdrop />
+      <Backdrop wave />
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@graph': [
+            { ...person, description: site.description },
+            { '@type': 'WebSite', '@id': `${site.url}/#website`, url: site.url, name: site.name, publisher: { '@id': person['@id'] } },
+            {
+              '@type': 'ProfilePage',
+              url: site.url,
+              name: site.title,
+              mainEntity: { '@id': person['@id'] },
+              isPartOf: { '@id': `${site.url}/#website` },
+            },
+          ],
+        }}
+      />
 
-      <div className="col">
+      <div className="col col-home">
         <header className="fade-up" style={{ '--i': 0 } as React.CSSProperties}>
           <div className="who">
             {site.avatar && (
@@ -29,8 +49,12 @@ export default function Home() {
               <img src={site.avatar} alt="" width={64} height={64} className="avatar" />
             )}
             <div>
-              <h1 className="name">{site.name}</h1>
-              <p className="role">{site.role}</p>
+              <h1 className="name">
+                <Decode text={site.name} load />
+              </h1>
+              <p className="role">
+                <Decode text={site.role} load delay={300} />
+              </p>
             </div>
           </div>
           <div className="bio">
@@ -38,56 +62,19 @@ export default function Home() {
               <p key={p}>{p}</p>
             ))}
           </div>
-
-          {links.length > 0 && (
-            <nav aria-label="Links" className="links">
-              {links.map((l) => (
-                <a
-                  key={l.label}
-                  href={l.href}
-                  className="link"
-                  {...(l.href.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
-                >
-                  {l.label}
-                  <span aria-hidden="true"> ↗</span>
-                </a>
-              ))}
-            </nav>
-          )}
-
-          <BlogStrip posts={posts} />
-
-          <ActivityCard />
+          <SocialLinks links={links} />
         </header>
 
-        <Section
-          title="Work"
-          tone="accent"
-          index={1}
-          items={work.map((job) => ({
-            title: job.company,
-            href: job.href,
-            meta: job.period,
-            sub: [job.role, ...(job.description ? [job.description] : [])],
-            logo: job.logo,
-          }))}
-        />
+        <div className="split">
+          <div className="split-main fade-up" style={{ '--i': 2 } as React.CSSProperties}>
+            <Explorer work={work} folders={folders} />
+          </div>
+          <aside className="split-side fade-up" style={{ '--i': 4 } as React.CSSProperties}>
+            <BlogColumn posts={posts} />
+          </aside>
+        </div>
 
-        <Section
-          title="Projects"
-          tone="warm"
-          index={2}
-          items={projects.map((p) => ({
-            title: p.name,
-            href: p.href,
-            meta: p.stack?.join(', '),
-            sub: [p.description],
-          }))}
-        />
-
-        <BlogRail posts={posts} index={3} />
-
-        <footer className="footer fade-up" style={{ '--i': 4 } as React.CSSProperties}>
+        <footer className="footer fade-up" style={{ '--i': 5 } as React.CSSProperties}>
           <p>
             © {new Date().getFullYear()} {site.name}
           </p>

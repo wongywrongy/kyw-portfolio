@@ -8,6 +8,11 @@
   --text-body: #2e2e2e;
   --text-2: #616161;
   --text-3: #737373;
+  --text-4: #8f8f8f;
+  --tree-line: #c4c4c4;
+  --bracket: rgba(0, 0, 0, 0.3);
+  --veil-from: rgba(255, 255, 255, 0.3);
+  --veil-to: rgba(0, 0, 0, 0.35);
   --card: #fafafa;
   --card-border: #ebebeb;
   /* Glass surface for every card: translucent over the dot field, hairline
@@ -49,6 +54,11 @@
   --text-body: #d4d4d4;
   --text-2: #a1a1a1;
   --text-3: #8b8b8b;
+  --text-4: #6f6f6f;
+  --tree-line: #4a4a4a;
+  --bracket: rgba(255, 255, 255, 0.28);
+  --veil-from: rgba(0, 0, 0, 0.25);
+  --veil-to: rgba(0, 0, 0, 0.72);
   --card: #0c0c0c;
   --card-border: #1a1a1a;
   --surface: rgba(255, 255, 255, 0.03);
@@ -203,8 +213,9 @@ body {
   mask-image: linear-gradient(to bottom, transparent 0, #000 168px);
 }
 
-/* Flicker band: 4px cells on a 10px pitch, drawn as --cell-off with 6px
-   stripes of --bg over it. Full-bleed through the page padding. */
+/* Grid band: 4px cells on a 10px pitch, drawn as --cell-off with 6px stripes
+   of --bg over it. Full-bleed through the page padding. The lit cells and
+   characters on top of it are drawn by components/field.tsx. */
 .band {
   position: relative;
   height: 240px;
@@ -216,35 +227,6 @@ body {
     linear-gradient(var(--bg) 6px, transparent 6px);
   background-size: 10px 10px;
   mask-image: linear-gradient(to bottom, #000 30%, transparent 100%);
-}
-.sq {
-  position: absolute;
-  width: 4px;
-  height: 4px;
-  background: color-mix(in srgb, var(--sq) var(--a), transparent);
-  animation: flick 4s steps(1, end) infinite;
-}
-/* The band is laid out 3200px wide. Squares past the viewport are removed
-   (display: none also stops their animation) instead of animating clipped. */
-.sq-b1,
-.sq-b2,
-.sq-b3 {
-  display: none;
-}
-@media (min-width: 640px) {
-  .sq-b1 {
-    display: block;
-  }
-}
-@media (min-width: 1280px) {
-  .sq-b2 {
-    display: block;
-  }
-}
-@media (min-width: 1920px) {
-  .sq-b3 {
-    display: block;
-  }
 }
 .sq-accent {
   --sq: var(--accent);
@@ -290,13 +272,6 @@ body {
   gap: 14px;
   margin-top: 24px;
   color: var(--text-body);
-}
-.links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 20px;
-  margin-top: 24px;
-  font-size: 14px;
 }
 
 /* Shared card: activity graph, work and projects. */
@@ -390,12 +365,6 @@ a.card:focus-visible {
   height: 2px;
   background: linear-gradient(90deg, var(--rule-start), var(--rule-mid) 60%, transparent);
 }
-.cards {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
 /* Name with an optional photo beside it. */
 .who {
   display: flex;
@@ -446,42 +415,10 @@ a.card:focus-visible {
 
 /* --- Blog rail (desktop) and strip (phones, tablets) ----------------------- */
 
-/* From 1360px the rail sits in the right margin, top-aligned with the name,
-   so the column never shifts. Below that it is hidden and the strip under the
-   links takes over. */
-.rail {
-  display: none;
-}
-@media (min-width: 1360px) {
-  .rail {
-    display: block;
-    position: absolute;
-    top: 4px;
-    left: calc(100% + 104px);
-    width: 248px;
-  }
-  .blog-strip {
-    display: none;
-  }
-}
-/* The rail's heading mirrors the column's: the rule fades in from the left. */
+/* The blog heading mirrors the others: the rule fades in from the left. */
 .section-rule-r {
   background: linear-gradient(270deg, var(--rule-start), var(--rule-mid) 60%, transparent);
 }
-.rail-posts {
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-}
-.rail-more {
-  display: inline-block;
-  margin-top: 14px;
-  padding: 10px 0;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--text-3);
-}
-
 /* A post card: every post gets the same image size. */
 .post-card {
   display: flex;
@@ -506,42 +443,6 @@ a.card:focus-visible {
   font-size: 13px;
   line-height: 1.5;
   color: var(--text-2);
-}
-
-/* Strip: full-bleed through the page padding, snaps card by card. */
-.blog-strip {
-  margin-top: 32px;
-}
-.strip-head {
-  margin-bottom: 12px;
-}
-.strip-all {
-  flex-shrink: 0;
-  padding: 10px 0 10px 4px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--text-3);
-}
-.strip {
-  display: flex;
-  gap: 12px;
-  margin: 0 -24px;
-  padding: 0 24px 4px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-padding: 0 24px;
-  scrollbar-width: none;
-  overscroll-behavior-x: contain;
-}
-.strip::-webkit-scrollbar {
-  display: none;
-}
-.strip > li {
-  flex: 0 0 236px;
-  scroll-snap-align: start;
-}
-.strip .post-title {
-  font-size: 14px;
 }
 
 /* Post image: the cover if the post has one, else the band's lit squares. */
@@ -678,6 +579,607 @@ a.card:focus-visible {
   animation: none;
 }
 
+/* --- Grid field, trees, reader pane (homepage) --------------------------- */
+
+/* One canvas the size of the window, behind the content: lit cells, the
+   cursor lens and the wave (components/field.tsx). Clicks pass through. */
+.field {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* The homepage column is wide: trees on the left, blog on the right. */
+.col-home {
+  max-width: 1040px;
+}
+.col-home .bio {
+  max-width: 592px;
+}
+.split {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 56px 72px;
+}
+.split-main {
+  flex: 999 1 520px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+.split-side {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+.section-mark {
+  animation: flick 7s steps(1, end) infinite;
+}
+.section-head h2 {
+  white-space: pre;
+}
+
+/* Profile links: [ icon Label handle ]. The brackets are two half-boxes. */
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-top: 24px;
+}
+.social {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 16px;
+  font-size: 14px;
+  transition: transform 160ms var(--ease-out);
+}
+.social::before,
+.social::after {
+  content: '';
+  position: absolute;
+  top: 7px;
+  bottom: 7px;
+  width: 6px;
+  border: 1px solid var(--bracket);
+  transition:
+    border-color 150ms ease,
+    transform 220ms var(--ease-out);
+}
+.social::before {
+  left: 0;
+  border-right: 0;
+}
+.social::after {
+  right: 0;
+  border-left: 0;
+}
+.social:focus-visible::before,
+.social:focus-visible::after {
+  border-color: var(--accent);
+}
+.social:active {
+  transform: scale(0.97);
+}
+.social-handle {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-3);
+  transition: color 150ms ease;
+}
+
+/* File trees. The box-drawing prefix is 17px mono on a 22px line so the
+   vertical strokes of one row meet the next. */
+.tree {
+  font-size: 14px;
+  line-height: 22px;
+}
+.tree-root,
+.tree-summary {
+  font-family: var(--font-mono);
+  color: var(--text-3);
+}
+.tree-summary {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--text-4);
+}
+.tree-toggle {
+  height: 44px;
+  padding: 0 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-3);
+  cursor: pointer;
+}
+.pfx {
+  flex-shrink: 0;
+  white-space: pre;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  line-height: 22px;
+  color: var(--tree-line);
+  transition: color 150ms ease;
+}
+/* Beside a project the prefix runs the full height of the row, with bars
+   below its first line so the lines continue past a wrapped description. */
+.pfx-tall {
+  position: relative;
+  align-self: stretch;
+  overflow: hidden;
+}
+.pfx-below {
+  position: absolute;
+  left: 0;
+  top: 22px;
+}
+.leaf,
+.folder {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+@keyframes leaf-in {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.leaf {
+  animation: leaf-in 280ms var(--ease-out) both;
+}
+.entered .leaf-work {
+  animation: none;
+}
+.leaf-name {
+  font-weight: 500;
+  color: var(--text);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: transparent;
+  transition: text-decoration-color 150ms ease;
+}
+.leaf-line {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+}
+.leaf-work .leaf-name {
+  flex: 0 1 200px;
+  min-width: 0;
+}
+.leaf-role {
+  flex: 1 1 160px;
+  min-width: 0;
+  padding: 0 12px;
+  color: var(--text-2);
+}
+.leaf-when {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-3);
+}
+.leaf-body {
+  flex: 1 1 0;
+  min-width: 0;
+  padding-bottom: 8px;
+}
+.leaf-top {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 10px;
+}
+.leaf-award,
+.leaf-go,
+.leaf-stack {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+.leaf-award {
+  color: var(--warm);
+}
+.leaf-go {
+  color: var(--accent);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition:
+    opacity 150ms ease,
+    transform 200ms var(--ease-out);
+}
+.leaf-desc,
+.leaf-stack {
+  display: block;
+}
+.leaf-desc {
+  color: var(--text-2);
+}
+.leaf-stack {
+  color: var(--text-4);
+}
+.leaf:focus-visible .leaf-go {
+  opacity: 1;
+  transform: none;
+}
+.folder-caret,
+.folder-name,
+.folder-count {
+  font-family: var(--font-mono);
+}
+.folder-caret {
+  margin-right: 8px;
+  font-size: 12px;
+  color: var(--accent);
+}
+.folder-name {
+  color: var(--text);
+  transition: color 150ms ease;
+}
+.folder-count {
+  margin-left: 10px;
+  font-size: 12px;
+  color: var(--text-3);
+}
+.folder-dots {
+  flex: 1;
+  height: 11px;
+  margin-left: 12px;
+  border-bottom: 1px dotted var(--tree-line);
+  opacity: 0.6;
+}
+@media (max-width: 560px) {
+  .leaf-line {
+    flex-wrap: wrap;
+  }
+  .leaf-work .leaf-name {
+    flex: 1 1 0;
+  }
+  .leaf-role {
+    order: 3;
+    flex: 0 0 100%;
+    padding: 0 0 6px;
+    font-size: 13px;
+  }
+}
+
+/* No hover on touch screens, so the hint would only take up a line. */
+@media (hover: none) {
+  .leaf-go {
+    display: none;
+  }
+}
+
+/* Blog column: photo, date, title. One per row in the side column, a grid
+   when the column drops under the trees. */
+.covers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
+}
+.cover {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.cover-frame {
+  position: relative;
+  display: block;
+  margin-bottom: 6px;
+  overflow: hidden;
+  border-radius: var(--radius-img);
+}
+.cover-art {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  transition:
+    filter 300ms ease,
+    transform 500ms var(--ease-out);
+}
+/* Corner marks that close in on the photo on hover. */
+.cover-marks {
+  position: absolute;
+  inset: 4px;
+  opacity: 0;
+  --c: #fff;
+  filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.7));
+  background:
+    linear-gradient(var(--c), var(--c)) top left / 12px 1px,
+    linear-gradient(var(--c), var(--c)) top left / 1px 12px,
+    linear-gradient(var(--c), var(--c)) top right / 12px 1px,
+    linear-gradient(var(--c), var(--c)) top right / 1px 12px,
+    linear-gradient(var(--c), var(--c)) bottom left / 12px 1px,
+    linear-gradient(var(--c), var(--c)) bottom left / 1px 12px,
+    linear-gradient(var(--c), var(--c)) bottom right / 12px 1px,
+    linear-gradient(var(--c), var(--c)) bottom right / 1px 12px;
+  background-repeat: no-repeat;
+  transition:
+    opacity 180ms ease,
+    inset 220ms var(--ease-out);
+}
+.cover:focus-visible .cover-marks {
+  inset: 12px;
+  opacity: 1;
+}
+.dark .cover:focus-visible .cover-art {
+  filter: none;
+}
+.cover-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-3);
+}
+.cover-title {
+  font-weight: 500;
+  line-height: 1.35;
+}
+.cover-summary {
+  font-size: 13px;
+  color: var(--text-2);
+}
+.covers-all {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 10px 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+/* Reader pane: an entry opened like a file in a terminal, on the right. */
+@keyframes veil-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes pane-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes line-in {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+.veil {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: flex-end;
+  background: linear-gradient(90deg, var(--veil-from), var(--veil-to));
+  animation: veil-in 180ms ease both;
+}
+.pane {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 460px;
+  height: 100%;
+  border-left: 1px solid var(--accent);
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+  background-size: 10px 10px;
+  animation: pane-in 300ms var(--ease-out) both;
+}
+.pane:focus-visible {
+  outline: none;
+}
+.pane-head,
+.pane-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+}
+.pane-head {
+  gap: 12px;
+  height: 44px;
+  padding: 0 8px 0 20px;
+  border-bottom: 1px dashed var(--surface-border-hover);
+  font-size: 12px;
+  color: var(--text-3);
+}
+.pane-path {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pane-cursor {
+  color: var(--accent);
+  animation: blink 1.1s steps(1, end) infinite;
+}
+.pane-close {
+  flex-shrink: 0;
+  height: 44px;
+  padding: 0 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-3);
+  cursor: pointer;
+  transition: color 150ms ease;
+}
+.pane-close:active {
+  transform: scale(0.97);
+}
+.pane-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 28px 24px 24px 20px;
+}
+.pane-line {
+  display: flex;
+  gap: 14px;
+  animation: line-in 280ms var(--ease-out) both;
+}
+/* Line numbers in the gutter, each on the line height of the text beside it. */
+.pane-n {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 22px;
+  color: var(--tree-line);
+}
+.pane-n-title {
+  line-height: 34px;
+}
+.pane-n-text {
+  line-height: 24px;
+}
+.pane-n-link {
+  line-height: 44px;
+}
+.pane-title {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 34px;
+  min-height: 34px;
+  white-space: pre-wrap;
+}
+.pane-rows {
+  margin-top: 14px;
+}
+.pane-row {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 22px;
+  color: var(--text-2);
+}
+.pane-key {
+  flex-shrink: 0;
+  width: 44px;
+  color: var(--text-4);
+}
+.pane-text {
+  margin-top: 20px;
+}
+.pane-text p {
+  padding-left: 14px;
+  border-left: 1px solid var(--surface-border-hover);
+  color: var(--text-body);
+  line-height: 24px;
+}
+.pane-link {
+  margin-top: 24px;
+}
+.pane-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+.pane-arrow {
+  color: var(--accent);
+  transition: letter-spacing 200ms var(--ease-out);
+}
+.pane-go-label {
+  border-bottom: 1px solid var(--rule-start);
+  transition: border-color 150ms ease;
+}
+.pane-foot {
+  height: 28px;
+  padding: 0 20px;
+  border-top: 1px dashed var(--surface-border-hover);
+  font-size: 11px;
+  color: var(--text-4);
+}
+
+/* Post covers: on hover a tracking frame snaps on, corner brackets and a
+   small coordinate readout, like the image is being scanned. */
+.art-frame {
+  position: relative;
+  display: block;
+}
+.art-frame::before,
+.art-frame::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 180ms ease,
+    inset 220ms var(--ease-out);
+}
+/* Four 10px corner brackets drawn with gradients. */
+.art-frame::before {
+  inset: 2px 2px 10px;
+  --c: #fff;
+  filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.7));
+  background:
+    linear-gradient(var(--c), var(--c)) top left / 10px 1px,
+    linear-gradient(var(--c), var(--c)) top left / 1px 10px,
+    linear-gradient(var(--c), var(--c)) top right / 10px 1px,
+    linear-gradient(var(--c), var(--c)) top right / 1px 10px,
+    linear-gradient(var(--c), var(--c)) bottom left / 10px 1px,
+    linear-gradient(var(--c), var(--c)) bottom left / 1px 10px,
+    linear-gradient(var(--c), var(--c)) bottom right / 10px 1px,
+    linear-gradient(var(--c), var(--c)) bottom right / 1px 10px;
+  background-repeat: no-repeat;
+  z-index: 1;
+}
+.art-frame::after {
+  content: attr(data-coord);
+  right: 14px;
+  bottom: 18px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  z-index: 1;
+}
+.post-card:focus-visible .art-frame::before,
+.post-card:focus-visible .art-frame::after {
+  opacity: 1;
+}
+.post-card:focus-visible .art-frame::before {
+  inset: 8px 8px 16px;
+}
+
 /* Hover styles only where there is a real pointer; on touch they stick after
    a tap. */
 @media (hover: hover) and (pointer: fine) {
@@ -704,8 +1206,54 @@ a.card:focus-visible {
   .dark .post-card:hover .art-img {
     filter: none;
   }
-  .strip-all:hover {
-    color: var(--text-2);
+  .post-card:hover .art-frame::before,
+  .post-card:hover .art-frame::after {
+    opacity: 1;
+  }
+  .post-card:hover .art-frame::before {
+    inset: 8px 8px 16px;
+  }
+  .social:hover::before {
+    border-color: var(--accent);
+    transform: translateX(-3px);
+  }
+  .social:hover::after {
+    border-color: var(--accent);
+    transform: translateX(3px);
+  }
+  .social:hover .social-handle,
+  .tree-toggle:hover,
+  .pane-close:hover,
+  .covers-all:hover {
+    color: var(--text);
+  }
+  .leaf:hover .pfx,
+  .folder:hover .pfx,
+  .folder:hover .folder-name {
+    color: var(--accent);
+  }
+  .leaf:hover .leaf-name {
+    text-decoration-color: var(--accent);
+  }
+  .leaf:hover .leaf-go {
+    opacity: 1;
+    transform: none;
+  }
+  .cover:hover .cover-marks {
+    inset: 12px;
+    opacity: 1;
+  }
+  .cover:hover .cover-art {
+    transform: scale(1.03);
+  }
+  .dark .cover:hover .cover-art {
+    filter: none;
+  }
+  .pane-go:hover .pane-arrow {
+    letter-spacing: 3px;
+  }
+  .pane-go:hover .pane-go-label {
+    border-color: var(--text);
   }
   .footer a:hover {
     color: var(--text);
@@ -717,7 +1265,12 @@ a.card:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   .fade-up,
-  .sq {
+  .section-mark,
+  .leaf,
+  .pane,
+  .veil,
+  .pane-line,
+  .pane-cursor {
     animation: none;
   }
   * {

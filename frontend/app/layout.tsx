@@ -11,8 +11,15 @@ import './globals.css'
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: site.title, template: '%s — Kyle’s Portfolio' },
+  title: { default: site.title, template: `%s · ${site.name}` },
   description: site.description,
+  applicationName: site.name,
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  alternates: {
+    canonical: '/',
+    types: { 'application/rss+xml': [{ url: '/feed.xml', title: `${site.name} · Blog` }] },
+  },
   icons: {
     icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
     apple: '/apple-icon.png',
@@ -20,11 +27,12 @@ export const metadata: Metadata = {
   openGraph: {
     title: site.title,
     description: site.description,
-    url: site.url,
-    siteName: site.title,
+    url: '/',
+    siteName: site.name,
+    locale: 'en_US',
     type: 'website',
   },
-  twitter: { card: 'summary', title: site.title, description: site.description },
+  twitter: { card: 'summary_large_image', title: site.title, description: site.description },
 }
 
 export const viewport: Viewport = {
