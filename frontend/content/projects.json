@@ -92,6 +92,25 @@
     ]
   },
   {
+    "name": "CCS",
+    "category": "badminton",
+    "description": "Mixed doubles. 2nd place in 2024, qualifier in 2023.",
+    "awards": [
+      "2nd place in Mixed Doubles, 2024 CCS Badminton Championships",
+      "Qualifier in Mixed Doubles, 2023 CCS Badminton Championships"
+    ],
+    "stack": []
+  },
+  {
+    "name": "CIF",
+    "category": "badminton",
+    "description": "Mixed doubles. 7th place in 2024.",
+    "awards": [
+      "7th place in Mixed Doubles, 2024 CIF Badminton Championships"
+    ],
+    "stack": []
+  },
+  {
     "name": "BVAL",
     "category": "badminton",
     "description": "Qualified in 2022, 2023 and 2024.",
@@ -99,16 +118,6 @@
       "Qualifier 2024",
       "Qualifier 2023",
       "Qualifier 2022"
-    ],
-    "stack": []
-  },
-  {
-    "name": "CCS",
-    "category": "badminton",
-    "description": "Qualified in 2023 and 2024.",
-    "awards": [
-      "Qualifier 2024",
-      "Qualifier 2023"
     ],
     "stack": []
   },
