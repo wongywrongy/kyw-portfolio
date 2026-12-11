@@ -7,6 +7,7 @@ import { Backdrop } from '@/components/backdrop'
 import { ActivityCard } from '@/components/activity'
 import { Section } from '@/components/section'
 import { BlogRail, BlogStrip } from '@/components/blog-rail'
+import { JsonLd, person } from '@/lib/jsonld'
 
 export default function Home() {
   const posts = getPosts()
@@ -19,7 +20,23 @@ export default function Home() {
 
   return (
     <div className="page">
-      <Backdrop />
+      <Backdrop flock />
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@graph': [
+            { ...person, description: site.description },
+            { '@type': 'WebSite', '@id': `${site.url}/#website`, url: site.url, name: site.name, publisher: { '@id': person['@id'] } },
+            {
+              '@type': 'ProfilePage',
+              url: site.url,
+              name: site.title,
+              mainEntity: { '@id': person['@id'] },
+              isPartOf: { '@id': `${site.url}/#website` },
+            },
+          ],
+        }}
+      />
 
       <div className="col">
         <header className="fade-up" style={{ '--i': 0 } as React.CSSProperties}>

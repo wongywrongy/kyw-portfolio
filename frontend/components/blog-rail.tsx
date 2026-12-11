@@ -1,6 +1,17 @@
 import Link from 'next/link'
 import { formatShortDate, type Post } from '@/lib/posts'
 import { PostArt } from '@/components/post-art'
+import { hash } from '@/lib/prng'
+
+/** A made-up tracking readout for the hover frame, fixed per post: "07 +0.41 −0.12". */
+function coord(slug: string): string {
+  const h = hash(slug)
+  const n = (shift: number) => {
+    const v = (((h >>> shift) & 0xff) / 255) * 1.6 - 0.8
+    return `${v < 0 ? '−' : '+'}${Math.abs(v).toFixed(2)}`
+  }
+  return `${String(h % 24).padStart(2, '0')} ${n(4)} ${n(12)}`
+}
 
 const RAIL_SHOWN = 5
 const STRIP_SHOWN = 6
@@ -9,7 +20,9 @@ const STRIP_SHOWN = 6
 export function PostCard({ post, summary }: { post: Post; summary: boolean }) {
   return (
     <Link href={`/blog/${post.slug}`} className="post-card">
-      <PostArt slug={post.slug} cover={post.image} cols={25} rows={14} count={30} className="art-card" />
+      <span className="art-frame" data-coord={coord(post.slug)}>
+        <PostArt slug={post.slug} cover={post.image} cols={25} rows={14} count={30} className="art-card" />
+      </span>
       <span className="card-meta">
         {formatShortDate(post.date)} · {post.readingTime} min read
       </span>
