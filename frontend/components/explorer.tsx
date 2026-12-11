@@ -154,7 +154,7 @@ export function Explorer({ work, folders }: { work: Job[]; folders: Folder[] }) 
                           ],
                           body: p.description,
                           href: p.href,
-                          cta: 'Open project ↗',
+                          cta: 'Open ↗',
                         })}
                       >
                         <span className="pfx pfx-tall" aria-hidden="true">
@@ -181,7 +181,7 @@ export function Explorer({ work, folders }: { work: Job[]; folders: Folder[] }) 
             )
           })}
           <div className="tree-summary">
-            {folders.length} directories, {count} projects
+            {folders.length} directories, {count} entries
           </div>
         </div>
       </section>

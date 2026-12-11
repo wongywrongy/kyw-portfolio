@@ -90,5 +90,35 @@
       "Bash",
       "Linux"
     ]
+  },
+  {
+    "name": "BVAL",
+    "category": "badminton",
+    "description": "Qualified in 2022, 2023 and 2024.",
+    "awards": [
+      "Qualifier 2024",
+      "Qualifier 2023",
+      "Qualifier 2022"
+    ],
+    "stack": []
+  },
+  {
+    "name": "CCS",
+    "category": "badminton",
+    "description": "Qualified in 2023 and 2024.",
+    "awards": [
+      "Qualifier 2024",
+      "Qualifier 2023"
+    ],
+    "stack": []
+  },
+  {
+    "name": "NCS",
+    "category": "badminton",
+    "description": "Qualified in 2024.",
+    "awards": [
+      "Qualifier 2024"
+    ],
+    "stack": []
   }
 ]
