@@ -1,6 +1,7 @@
 import { MDXRemote } from 'next-mdx-remote/rsc'
 import { highlight } from 'sugar-high'
 import { imageSize } from '@/lib/images'
+import { PhotoFrame } from '@/components/photo-frame'
 
 function Code({ className, children, ...props }: React.ComponentProps<'code'>) {
   // Fenced blocks arrive with a language-* class; inline code does not.
@@ -23,13 +24,13 @@ async function Img({ alt, src, ...props }: React.ComponentProps<'img'>) {
   // Width and height let the browser hold the image's space, so the text
   // below doesn't jump when it loads.
   const size = typeof src === 'string' ? await imageSize(src) : undefined
-  // The wrapper carries the frame and the film grain laid over the photo.
+  // The wrapper carries the film look and the hover wash laid over the photo.
   return (
-    <span className="photo">
+    <PhotoFrame className="photo">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img alt={alt ?? ''} src={src} loading="lazy" decoding="async" {...size} {...props} />
       <span className="grain" aria-hidden="true" />
-    </span>
+    </PhotoFrame>
   )
 }
 

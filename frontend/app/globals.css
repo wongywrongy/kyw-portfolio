@@ -381,13 +381,17 @@ a.card:focus-visible {
   object-fit: cover;
   background: none;
 }
-/* Tone photos down so they sit in the dark page instead of glaring. */
-.dark .art-img {
-  filter: saturate(0.8) brightness(0.88);
+/* Photos carry the film look (--film, see "Photo finish"). On the dark page
+   they are also dimmed a little so they don't glare. */
+.art-img {
+  filter: var(--film);
 }
-/* Photos come up to full colour when their post is hovered or focused. */
+.dark .art-img {
+  filter: var(--film) brightness(0.9);
+}
+/* They come up to full brightness when their post is hovered or focused. */
 .dark .post-card:focus-visible .art-img {
-  filter: none;
+  filter: var(--film);
 }
 
 /* GitHub activity: 7 rows × 52 weeks; cells stay square at any width. */
@@ -791,7 +795,6 @@ a.card:focus-visible {
 .print-photo {
   position: relative;
   display: block;
-  margin-bottom: 12px;
   overflow: hidden;
   border-radius: var(--radius-img);
   --x: 50%;
@@ -822,7 +825,7 @@ a.card:focus-visible {
 }
 .holo {
   mix-blend-mode: soft-light;
-  opacity: calc(var(--holo) * 0.45);
+  opacity: calc(var(--holo) * 0.32);
   background: repeating-linear-gradient(
     calc(110deg + var(--ang)),
     rgba(255, 130, 190, 0.5) 0%,
@@ -837,7 +840,7 @@ a.card:focus-visible {
 }
 .holo-sparkle {
   mix-blend-mode: color-dodge;
-  opacity: calc(var(--holo) * 0.28);
+  opacity: calc(var(--holo) * 0.22);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='1' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 9 -5.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");
   mask-image: radial-gradient(circle at var(--x) var(--y), #000, transparent 50%);
 }
@@ -857,7 +860,7 @@ a.card:focus-visible {
   color: var(--text-3);
 }
 .dark .cover:focus-visible .cover-art {
-  filter: none;
+  filter: var(--film);
 }
 
 /* Hover styles only where there is a real pointer; on touch they stick after
@@ -881,7 +884,7 @@ a.card:focus-visible {
   }
   .dark .post-card:hover .art-img,
   .dark .cover:hover .cover-art {
-    filter: none;
+    filter: var(--film);
   }
   .bracket:hover,
   .block-more:hover,
@@ -925,27 +928,43 @@ a.card:focus-visible {
 
 /* --- Photo finish -------------------------------------------------------- */
 
-/* A light film finish on blog photos (covers and images inside posts): fine
-   grain, a soft darkening toward the edges and a trace of warmth. Meant to be
-   felt more than seen. The grain is one small SVG noise tile, repeated. */
-.grain {
+/* Blog photos (covers and images inside posts) get a light film look after
+   Fujifilm's Classic Chrome: colour a little muted, tone a touch firmer, a
+   hint of cool in the shadows, a trace of grain and a barely darker edge.
+   Meant to be felt more than seen. */
+:root {
+  --film: saturate(0.85) contrast(1.04) brightness(1.01);
+}
+.film,
+.grain,
+.print-photo::after {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  border-radius: inherit;
+}
+/* Lifts the deepest blacks toward a cool grey. */
+.film {
+  background: #0f1618;
+  mix-blend-mode: lighten;
+}
+/* The grain is one small SVG noise tile, repeated. */
+.grain {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0.9 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size: 180px 180px;
   mix-blend-mode: overlay;
-  opacity: 0.32;
+  opacity: 0.18;
 }
-.grain::after {
+.print-photo::after {
   content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background:
-    radial-gradient(ellipse at center, transparent 58%, rgba(24, 14, 0, 0.3) 100%),
-    rgba(255, 214, 160, 0.1);
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(24, 14, 0, 0.55) 100%);
+  opacity: 0.15;
+}
+.cover .print-photo,
+.post-card .print-photo {
+  margin-bottom: 12px;
+}
+.prose-post .photo img {
+  filter: var(--film);
 }
 .prose-post .photo {
   position: relative;

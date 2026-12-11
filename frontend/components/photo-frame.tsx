@@ -1,11 +1,12 @@
 'use client'
 
 /**
- * Wraps a blog photo. Under the cursor a faint holographic wash crosses the
+ * Wraps a blog photo, on covers and inside posts. The film look itself is
+ * CSS (see "Photo finish" in globals.css). Under the cursor a faint holographic wash crosses the
  * picture; nothing moves. The cursor position goes straight into CSS
  * variables, so hovering never re-renders.
  */
-export function PhotoFrame({ children }: { children: React.ReactNode }) {
+export function PhotoFrame({ className = '', children }: { className?: string; children: React.ReactNode }) {
   const onMove = (e: React.PointerEvent<HTMLSpanElement>) => {
     if (e.pointerType !== 'mouse') return
     const el = e.currentTarget
@@ -18,8 +19,9 @@ export function PhotoFrame({ children }: { children: React.ReactNode }) {
     el.style.setProperty('--holo', '1')
   }
   return (
-    <span className="print-photo" onPointerMove={onMove} onPointerLeave={(e) => e.currentTarget.style.setProperty('--holo', '0')}>
+    <span className={`print-photo ${className}`} onPointerMove={onMove} onPointerLeave={(e) => e.currentTarget.style.setProperty('--holo', '0')}>
       {children}
+      <span className="film" aria-hidden="true" />
       <span className="holo" aria-hidden="true" />
       <span className="holo-sparkle" aria-hidden="true" />
     </span>
