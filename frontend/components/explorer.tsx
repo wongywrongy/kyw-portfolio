@@ -133,8 +133,10 @@ export function Explorer({ work, folders }: { work: Job[]; folders: Folder[] }) 
                   <span className="folder-count">[{folder.items.length}]</span>
                   <span className="folder-dots" aria-hidden="true" />
                 </button>
-                {isOpen &&
-                  folder.items.map((p, pi) => {
+                {/* Closed folders stay in the page, hidden, so search engines and
+                    find-in-page still get every project. */}
+                <div hidden={!isOpen}>
+                  {folder.items.map((p, pi) => {
                     const lastItem = pi === folder.items.length - 1
                     // Bars that carry the tree's lines down past a wrapped description.
                     const below = Array(12).fill(bar + (lastItem ? '    ' : '│   ')).join('\n')
@@ -177,6 +179,7 @@ export function Explorer({ work, folders }: { work: Job[]; folders: Folder[] }) 
                       </button>
                     )
                   })}
+                </div>
               </div>
             )
           })}
