@@ -8,8 +8,8 @@
   --text-body: #2e2e2e;
   --text-2: #616161;
   --text-3: #737373;
-  --text-4: #8f8f8f;
-  --tree-line: #c4c4c4;
+  --text-4: #767676;
+  --tree-line: #a3a3a3;
   --bracket: rgba(0, 0, 0, 0.3);
   --veil-from: rgba(255, 255, 255, 0.3);
   --veil-to: rgba(0, 0, 0, 0.35);
@@ -31,6 +31,9 @@
   --rule-mid: #e5e5e5;
   --dot: rgba(0, 0, 0, 0.05);
   --accent: #3b7ddd;
+  /* Accent and warm as small text: darker on white so they pass 4.5:1. */
+  --accent-text: #2563c9;
+  --warm-text: #96610f;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --warm: #c98a2e;
 
@@ -54,8 +57,8 @@
   --text-body: #d4d4d4;
   --text-2: #a1a1a1;
   --text-3: #8b8b8b;
-  --text-4: #6f6f6f;
-  --tree-line: #4a4a4a;
+  --text-4: #7f7f7f;
+  --tree-line: #5c5c5c;
   --bracket: rgba(255, 255, 255, 0.28);
   --veil-from: rgba(0, 0, 0, 0.25);
   --veil-to: rgba(0, 0, 0, 0.72);
@@ -72,6 +75,8 @@
   --dot: rgba(255, 255, 255, 0.045);
   --accent: #6ea8ff;
   --warm: #e8b46a;
+  --accent-text: var(--accent);
+  --warm-text: var(--warm);
 
   --sh-class: #7dd3fc;
   --sh-identifier: #ededed;
@@ -791,10 +796,10 @@ a.card:focus-visible {
   font-size: 12px;
 }
 .leaf-award {
-  color: var(--warm);
+  color: var(--warm-text);
 }
 .leaf-go {
-  color: var(--accent);
+  color: var(--accent-text);
   opacity: 0;
   transform: translateX(-4px);
   transition:
@@ -823,7 +828,7 @@ a.card:focus-visible {
 .folder-caret {
   margin-right: 8px;
   font-size: 12px;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .folder-name {
   color: var(--text);
@@ -839,7 +844,6 @@ a.card:focus-visible {
   height: 11px;
   margin-left: 12px;
   border-bottom: 1px dotted var(--tree-line);
-  opacity: 0.6;
 }
 @media (max-width: 560px) {
   .leaf-line {
@@ -1110,7 +1114,7 @@ a.card:focus-visible {
   font-size: 13px;
 }
 .pane-arrow {
-  color: var(--accent);
+  color: var(--accent-text);
   transition: letter-spacing 200ms var(--ease-out);
 }
 .pane-go-label {
@@ -1230,7 +1234,7 @@ a.card:focus-visible {
   .leaf:hover .pfx,
   .folder:hover .pfx,
   .folder:hover .folder-name {
-    color: var(--accent);
+    color: var(--accent-text);
   }
   .leaf:hover .leaf-name {
     text-decoration-color: var(--accent);
