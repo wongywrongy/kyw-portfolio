@@ -12,18 +12,16 @@ import { JsonLd, person } from '@/lib/jsonld'
 
 export default function Home() {
   const posts = getPosts()
-  // The last path segment of a profile URL is the handle shown beside its label.
-  const handle = (url: string) => url.replace(/[?#].*$/, '').split('/').filter(Boolean).pop()
   const links: SocialLink[] = [
-    ...(site.links.email ? [{ label: 'Email', href: `mailto:${site.links.email}`, handle: site.links.email }] : []),
-    ...(site.links.github ? [{ label: 'GitHub', href: site.links.github, handle: handle(site.links.github) }] : []),
-    ...(site.links.linkedin ? [{ label: 'LinkedIn', href: site.links.linkedin, handle: handle(site.links.linkedin) }] : []),
-    ...(site.links.resume ? [{ label: 'Resume', href: site.links.resume, handle: 'PDF' }] : []),
+    ...(site.links.github ? [{ label: 'GitHub', href: site.links.github }] : []),
+    ...(site.links.linkedin ? [{ label: 'LinkedIn', href: site.links.linkedin }] : []),
+    ...(site.links.resume ? [{ label: 'Resume', href: site.links.resume }] : []),
+    ...(site.links.email ? [{ label: 'Email', href: `mailto:${site.links.email}` }] : []),
   ]
 
   return (
     <div className="page">
-      <Backdrop wave />
+      <Backdrop />
       <JsonLd
         data={{
           '@context': 'https://schema.org',
@@ -46,15 +44,13 @@ export default function Home() {
           <div className="who">
             {site.avatar && (
               // eslint-disable-next-line @next/next/no-img-element -- static export, images are unoptimized anyway
-              <img src={site.avatar} alt="" width={64} height={64} className="avatar" />
+              <img src={site.avatar} alt="" width={44} height={44} className="avatar" />
             )}
             <div>
               <h1 className="name">
                 <Decode text={site.name} load />
               </h1>
-              <p className="role">
-                <Decode text={site.role} load delay={300} />
-              </p>
+              <p className="role">{site.role}</p>
             </div>
           </div>
           <div className="bio">
@@ -65,13 +61,11 @@ export default function Home() {
           <SocialLinks links={links} />
         </header>
 
-        <div className="split">
-          <div className="split-main fade-up" style={{ '--i': 2 } as React.CSSProperties}>
-            <Explorer work={work} folders={folders} />
-          </div>
-          <aside className="split-side fade-up" style={{ '--i': 4 } as React.CSSProperties}>
-            <BlogColumn posts={posts} />
-          </aside>
+        <div className="fade-up" style={{ '--i': 2 } as React.CSSProperties}>
+          <Explorer work={work} folders={folders} />
+        </div>
+        <div className="fade-up" style={{ '--i': 4 } as React.CSSProperties}>
+          <BlogColumn posts={posts} />
         </div>
 
         <footer className="footer fade-up" style={{ '--i': 5 } as React.CSSProperties}>
