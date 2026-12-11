@@ -1304,6 +1304,47 @@ a.card:focus-visible {
   }
 }
 
+/* --- Photo finish -------------------------------------------------------- */
+
+/* A light film finish on blog photos (covers and images inside posts): fine
+   grain, a soft darkening toward the edges and a trace of warmth. Meant to be
+   felt more than seen. The grain is one small SVG noise tile, repeated. */
+.grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0.9 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  mix-blend-mode: overlay;
+  opacity: 0.32;
+}
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse at center, transparent 58%, rgba(24, 14, 0, 0.3) 100%),
+    rgba(255, 214, 160, 0.1);
+}
+.prose-post .photo {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius-img);
+  border: 1px solid var(--surface-border);
+}
+.prose-post .photo img {
+  border: 0;
+  border-radius: 0;
+}
+/* The card image has 8px of space under it inside its frame. */
+.art-frame .grain {
+  bottom: 8px;
+  border-radius: var(--radius-img);
+}
+
 /* --- Blog pages ---------------------------------------------------------- */
 
 /* Post and blog index column: same overlap with the band as the homepage. */
