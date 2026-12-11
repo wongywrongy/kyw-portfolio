@@ -9,7 +9,7 @@ type Row = { key: string; value: string; accent?: boolean }
 
 /**
  * Work and Experience as plain lists. Experience is grouped into folders that
- * open and close. An entry with more to say pops a small note card under it.
+ * open and close. An entry with more to say lifts off the page and opens up.
  */
 export function Explorer({ work, folders }: { work: Job[]; folders: Folder[] }) {
   // The first two folders start open, the rest closed.
@@ -24,7 +24,7 @@ export function Explorer({ work, folders }: { work: Job[]; folders: Folder[] }) 
   useEffect(() => {
     if (!note) return
     const onDown = (e: PointerEvent) => {
-      if (!(e.target instanceof Element) || !e.target.closest('.note, .entry')) setNote(null)
+      if (!(e.target instanceof Element) || !e.target.closest('.entry-wrap')) setNote(null)
     }
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return
@@ -68,7 +68,7 @@ export function Explorer({ work, folders }: { work: Job[]; folders: Folder[] }) 
             )
           }
           return (
-            <div key={job.company} className="entry-wrap">
+            <div key={job.company} className={`entry-wrap${note === id ? ' on' : ''}`}>
               <button type="button" className="entry job" aria-expanded={note === id} onClick={toggle(id)}>
                 {line}
               </button>
@@ -137,7 +137,7 @@ export function Explorer({ work, folders }: { work: Job[]; folders: Folder[] }) 
                     )
                   }
                   return (
-                    <div key={p.name} className="entry-wrap">
+                    <div key={p.name} className={`entry-wrap${note === id ? ' on' : ''}`}>
                       <button type="button" className="entry project" style={style} aria-expanded={note === id} onClick={toggle(id)}>
                         {body}
                       </button>
@@ -155,8 +155,9 @@ export function Explorer({ work, folders }: { work: Job[]; folders: Folder[] }) 
 }
 
 /**
- * The note card: a small sheet taped under an entry at a slight tilt. It stays
- * in the page while closed (hidden) so its text is still there for search.
+ * The rest of an entry, inside the same raised card: it unfolds under the
+ * entry and the list makes room. It stays in the page while closed so its
+ * text is still there for search, but out of reach of the keyboard.
  */
 function Note({
   open,
@@ -173,26 +174,29 @@ function Note({
 }) {
   const external = href?.startsWith('https://')
   return (
-    <div className="note" hidden={!open}>
-      <span className="note-tape" aria-hidden="true" />
-      {text && <p className="note-text">{text}</p>}
-      {rows.map((row) => (
-        <div key={row.value} className="note-row">
-          <span className="note-key">{row.key}</span>
-          <span className={row.accent ? 'note-accent' : undefined}>{row.value}</span>
+    <div className="note" inert={!open}>
+      <div className="note-clip">
+        <div className="note-in">
+          {text && <p className="note-text">{text}</p>}
+          {rows.map((row) => (
+            <div key={row.value} className="note-row">
+              <span className="note-key">{row.key}</span>
+              <span className={row.accent ? 'note-accent' : undefined}>{row.value}</span>
+            </div>
+          ))}
+          <div className="note-foot">
+            {href ? (
+              <a href={href} className="ink-link" {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+                Visit ↗
+              </a>
+            ) : (
+              <span />
+            )}
+            <button type="button" className="note-close" onClick={onClose}>
+              close
+            </button>
+          </div>
         </div>
-      ))}
-      <div className="note-foot">
-        {href ? (
-          <a href={href} className="ink-link" {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
-            Visit ↗
-          </a>
-        ) : (
-          <span />
-        )}
-        <button type="button" className="note-close" onClick={onClose}>
-          close
-        </button>
       </div>
     </div>
   )
