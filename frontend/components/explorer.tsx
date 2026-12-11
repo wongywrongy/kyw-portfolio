@@ -55,7 +55,7 @@ export function Explorer({ work, folders }: { work: Job[]; folders: Folder[] }) 
         </div>
         <div className="tree">
           <div className="tree-root">
-            <span style={{ color: 'var(--accent)' }}>~</span>/work
+            <span style={{ color: 'var(--accent-text)' }}>~</span>/work
           </div>
           {work.map((job, i) => (
             <button
@@ -107,7 +107,7 @@ export function Explorer({ work, folders }: { work: Job[]; folders: Folder[] }) 
         </div>
         <div className="tree">
           <div className="tree-root">
-            <span style={{ color: 'var(--warm)' }}>~</span>/experience
+            <span style={{ color: 'var(--warm-text)' }}>~</span>/experience
           </div>
           {folders.map((folder, fi) => {
             const lastFolder = fi === folders.length - 1
@@ -242,7 +242,7 @@ function Reader({ detail, onClose }: { detail: Detail; onClose: () => void }) {
       >
         <div className="pane-head">
           <span className="pane-path">
-            <span style={{ color: 'var(--accent)' }}>$</span> cat ~{detail.path}
+            <span style={{ color: 'var(--accent-text)' }}>$</span> cat ~{detail.path}
             <span className="pane-cursor" aria-hidden="true">
               ▍
             </span>
@@ -267,7 +267,7 @@ function Reader({ detail, onClose }: { detail: Detail; onClose: () => void }) {
                   {pad(i + 2)}
                 </span>
                 <span className="pane-key">{row.key}</span>
-                <span style={row.tone ? { color: `var(--${row.tone})` } : undefined}>{row.value}</span>
+                <span style={row.tone ? { color: `var(--${row.tone}-text)` } : undefined}>{row.value}</span>
               </div>
             ))}
           </div>
