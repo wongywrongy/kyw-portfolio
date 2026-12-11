@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { formatShortDate, type Post } from '@/lib/posts'
 import { PostArt } from '@/components/post-art'
 import { Decode } from '@/components/decode'
+import { PhotoFrame } from '@/components/photo-frame'
 
 const COLUMN_SHOWN = 2
 
@@ -9,10 +10,10 @@ const COLUMN_SHOWN = 2
 export function PostCard({ post, summary }: { post: Post; summary: boolean }) {
   return (
     <Link href={`/blog/${post.slug}`} className="post-card">
-      <span className="art-frame">
-        <PostArt slug={post.slug} cover={post.image} cols={25} rows={14} count={30} className="art-card" />
+      <PhotoFrame>
+        <PostArt slug={post.slug} cover={post.image} cols={25} rows={17} count={30} className="art-card" />
         {post.image && <span className="grain" aria-hidden="true" />}
-      </span>
+      </PhotoFrame>
       <span className="card-meta">
         {formatShortDate(post.date)} · {post.readingTime} min read
       </span>
@@ -41,10 +42,10 @@ export function BlogColumn({ posts }: { posts: Post[] }) {
         {posts.slice(0, COLUMN_SHOWN).map((post) => (
           <li key={post.slug}>
             <Link href={`/blog/${post.slug}`} className="cover">
-              <span className="cover-frame">
+              <PhotoFrame>
                 <PostArt slug={post.slug} cover={post.image} cols={30} rows={20} count={36} className="cover-art" />
                 {post.image && <span className="grain" aria-hidden="true" />}
-              </span>
+              </PhotoFrame>
               <span className="cover-title">{post.title}</span>
               {post.summary && <span className="cover-summary">{post.summary}</span>}
               <span className="cover-meta">
