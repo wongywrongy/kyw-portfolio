@@ -787,38 +787,17 @@ a.card:focus-visible {
   display: flex;
   flex-direction: column;
 }
-/* A photo as a small print, here and on /blog: a paper border with the date
-   on a strip along the bottom, like an instant photo. */
-.print {
-  display: block;
-  margin-bottom: 12px;
-  padding: 7px 7px 0;
-  border: 1px solid var(--rule);
-  border-radius: 3px;
-  background: var(--card);
-  box-shadow: 0 1px 2px rgba(60, 45, 30, 0.06), 0 10px 22px -16px rgba(60, 45, 30, 0.35);
-}
-.dark .print {
-  box-shadow: 0 10px 22px -14px rgba(0, 0, 0, 0.8);
-}
+/* A blog photo, here and on /blog. */
 .print-photo {
   position: relative;
   display: block;
+  margin-bottom: 12px;
   overflow: hidden;
-  border-radius: 1px;
+  border-radius: var(--radius-img);
   --x: 50%;
   --y: 50%;
   --ang: 0deg;
   --holo: 0;
-}
-.print-caption {
-  display: flex;
-  align-items: center;
-  height: 34px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-variant-numeric: tabular-nums;
-  color: var(--text-3);
 }
 .cover-art {
   width: 100%;
@@ -828,7 +807,7 @@ a.card:focus-visible {
 .art-card {
   transition: filter 300ms ease;
 }
-.print .art {
+.print-photo .art {
   border: 0;
   border-radius: 0;
 }
@@ -871,6 +850,11 @@ a.card:focus-visible {
 .cover-summary {
   font-size: 15px;
   color: var(--text-2);
+}
+.cover-meta {
+  margin-top: 2px;
+  font-size: 14px;
+  color: var(--text-3);
 }
 .dark .cover:focus-visible .cover-art {
   filter: none;

@@ -10,10 +10,13 @@ const COLUMN_SHOWN = 2
 export function PostCard({ post, summary }: { post: Post; summary: boolean }) {
   return (
     <Link href={`/blog/${post.slug}`} className="post-card">
-      <PhotoFrame caption={`${formatShortDate(post.date)} · ${post.readingTime} min read`}>
+      <PhotoFrame>
         <PostArt slug={post.slug} cover={post.image} cols={25} rows={17} count={30} className="art-card" />
         {post.image && <span className="grain" aria-hidden="true" />}
       </PhotoFrame>
+      <span className="card-meta">
+        {formatShortDate(post.date)} · {post.readingTime} min read
+      </span>
       <span className="post-title">{post.title}</span>
       {summary && post.summary && <span className="post-summary">{post.summary}</span>}
     </Link>
@@ -39,12 +42,15 @@ export function BlogColumn({ posts }: { posts: Post[] }) {
         {posts.slice(0, COLUMN_SHOWN).map((post) => (
           <li key={post.slug}>
             <Link href={`/blog/${post.slug}`} className="cover">
-              <PhotoFrame caption={`${formatShortDate(post.date)} · ${post.readingTime} min read`}>
+              <PhotoFrame>
                 <PostArt slug={post.slug} cover={post.image} cols={30} rows={20} count={36} className="cover-art" />
                 {post.image && <span className="grain" aria-hidden="true" />}
               </PhotoFrame>
               <span className="cover-title">{post.title}</span>
               {post.summary && <span className="cover-summary">{post.summary}</span>}
+              <span className="cover-meta">
+                {formatShortDate(post.date)} · {post.readingTime} min read
+              </span>
             </Link>
           </li>
         ))}
