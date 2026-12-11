@@ -18,7 +18,7 @@ const list = (v: unknown) => (Array.isArray(v) ? v.map(str).filter(Boolean) : []
 // as null or left out never breaks the build.
 export const projects: Project[] = (data as Record<string, unknown>[]).map((p) => ({
   name: str(p.name),
-  category: str(p.category).trim().toLowerCase().replace(/\s+/g, '-') || 'misc',
+  category: str(p.category).trim().toLowerCase().replace(/\s+/g, ' ') || 'misc',
   description: str(p.description),
   awards: list(p.awards),
   href: str(p.href),

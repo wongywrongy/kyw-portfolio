@@ -71,7 +71,7 @@
   },
   {
     "name": "Homelab",
-    "category": "infra",
+    "category": "infra & open source",
     "description": "Three-node home and office infrastructure. Hosts services for multiple users and local AI inference.",
     "stack": [
       "Docker",
@@ -83,7 +83,7 @@
   },
   {
     "name": "Debian",
-    "category": "open-source",
+    "category": "infra & open source",
     "description": "Triaged FFmpeg package bugs across x86 and ARM for Debian maintainers.",
     "stack": [
       "C",
