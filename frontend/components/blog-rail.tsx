@@ -22,6 +22,7 @@ export function PostCard({ post, summary }: { post: Post; summary: boolean }) {
     <Link href={`/blog/${post.slug}`} className="post-card">
       <span className="art-frame" data-coord={coord(post.slug)}>
         <PostArt slug={post.slug} cover={post.image} cols={25} rows={14} count={30} className="art-card" />
+        {post.image && <span className="grain" aria-hidden="true" />}
       </span>
       <span className="card-meta">
         {formatShortDate(post.date)} · {post.readingTime} min read
@@ -54,6 +55,7 @@ export function BlogColumn({ posts }: { posts: Post[] }) {
             <Link href={`/blog/${post.slug}`} className="cover">
               <span className="cover-frame">
                 <PostArt slug={post.slug} cover={post.image} cols={30} rows={17} count={36} className="cover-art" />
+                {post.image && <span className="grain" aria-hidden="true" />}
                 <span className="cover-marks" aria-hidden="true" />
               </span>
               <span className="cover-meta">

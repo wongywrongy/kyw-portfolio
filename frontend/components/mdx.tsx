@@ -23,8 +23,14 @@ async function Img({ alt, src, ...props }: React.ComponentProps<'img'>) {
   // Width and height let the browser hold the image's space, so the text
   // below doesn't jump when it loads.
   const size = typeof src === 'string' ? await imageSize(src) : undefined
-  // eslint-disable-next-line @next/next/no-img-element
-  return <img alt={alt ?? ''} src={src} loading="lazy" decoding="async" {...size} {...props} />
+  // The wrapper carries the frame and the film grain laid over the photo.
+  return (
+    <span className="photo">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img alt={alt ?? ''} src={src} loading="lazy" decoding="async" {...size} {...props} />
+      <span className="grain" aria-hidden="true" />
+    </span>
+  )
 }
 
 /**
