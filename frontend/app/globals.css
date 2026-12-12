@@ -836,6 +836,17 @@ a.card:focus-visible {
   line-height: 1.7;
   color: var(--text-2);
 }
+.school-classes[hidden] {
+  display: none;
+}
+.school-more {
+  margin-top: 4px;
+  padding: 6px 0;
+  font-size: 14px;
+  color: var(--text-3);
+  cursor: pointer;
+  transition: color 150ms ease;
+}
 .school-classes li {
   display: flex;
   align-items: baseline;
@@ -962,6 +973,7 @@ a.card:focus-visible {
   .bracket:hover,
   .block-more:hover,
   .note-close:hover,
+  .school-more:hover,
   .folder:hover .folder-name,
   .footer a:hover {
     color: var(--text);

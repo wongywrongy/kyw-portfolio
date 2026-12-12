@@ -1,7 +1,8 @@
 import data from './schools.json'
 import { validateHrefs } from '@/lib/href'
 
-export type SchoolClass = { code: string; name: string }
+/** `featured` classes show straight away; the rest sit behind "+ N more". */
+export type SchoolClass = { code: string; name: string; featured: boolean }
 export type School = {
   name: string
   /** The words in the bio that open this school's card. */
@@ -24,7 +25,7 @@ export const schools: School[] = (data as Record<string, unknown>[])
     when: str(s.when),
     href: str(s.href),
     classes: (Array.isArray(s.classes) ? (s.classes as Record<string, unknown>[]) : [])
-      .map((c) => ({ code: str(c?.code), name: str(c?.name) }))
+      .map((c) => ({ code: str(c?.code), name: str(c?.name), featured: c?.featured === true }))
       .filter((c) => c.code || c.name),
   }))
   .filter((s) => s.name)

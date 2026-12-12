@@ -6,19 +6,19 @@
     "when": "",
     "href": "https://www.sjsu.edu",
     "classes": [
-      { "code": "CS 46B", "name": "Intro to Data Structures" },
-      { "code": "CS 47", "name": "Intro to Computer Systems" },
-      { "code": "CS 146", "name": "Data Structures & Algorithms" },
-      { "code": "CS 149", "name": "Operating Systems" },
-      { "code": "CS 151", "name": "Object-Oriented Design" },
-      { "code": "CS 157A", "name": "Database Management Systems" },
-      { "code": "CS 176", "name": "Intro to Social Network Analysis" },
-      { "code": "CS 185C", "name": "Advanced Practical Computing Topics" },
-      { "code": "MATH 39", "name": "Linear Algebra I" },
-      { "code": "MATH 42", "name": "Discrete Math" },
-      { "code": "MATH 142", "name": "Combinatorics" },
-      { "code": "MATH 161A", "name": "Applied Probability & Statistics I" },
-      { "code": "PHIL 134", "name": "Computers, Ethics & Society" }
+      { "code": "CS 46B", "name": "Intro to Data Structures", "featured": false },
+      { "code": "CS 47", "name": "Intro to Computer Systems", "featured": false },
+      { "code": "CS 146", "name": "Data Structures & Algorithms", "featured": true },
+      { "code": "CS 149", "name": "Operating Systems", "featured": true },
+      { "code": "CS 151", "name": "Object-Oriented Design", "featured": true },
+      { "code": "CS 157A", "name": "Database Management Systems", "featured": true },
+      { "code": "CS 176", "name": "Intro to Social Network Analysis", "featured": true },
+      { "code": "CS 185C", "name": "Advanced Practical Computing Topics", "featured": false },
+      { "code": "MATH 39", "name": "Linear Algebra I", "featured": false },
+      { "code": "MATH 42", "name": "Discrete Math", "featured": false },
+      { "code": "MATH 142", "name": "Combinatorics", "featured": false },
+      { "code": "MATH 161A", "name": "Applied Probability & Statistics I", "featured": true },
+      { "code": "PHIL 134", "name": "Computers, Ethics & Society", "featured": false }
     ]
   },
   {
