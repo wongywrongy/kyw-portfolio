@@ -84,6 +84,17 @@ export function Bio({ paragraphs, schools }: { paragraphs: string[]; schools: Sc
 }
 
 function SchoolCard({ school, open, onClose }: { school: School; open: boolean; onClose: () => void }) {
+  const [all, setAll] = useState(false)
+  // Featured classes show first. With none marked, every class shows.
+  const featured = school.classes.filter((c) => c.featured)
+  const shown = featured.length > 0 ? featured : school.classes
+  const rest = featured.length > 0 ? school.classes.filter((c) => !c.featured) : []
+  const row = (c: School['classes'][number]) => (
+    <li key={`${c.code} ${c.name}`}>
+      <span className="school-code">{c.code}</span>
+      <span>{c.name}</span>
+    </li>
+  )
   return (
     <div className={`entry-wrap school-card${open ? ' on' : ''}`}>
       <div className="note" inert={!open}>
@@ -97,14 +108,19 @@ function SchoolCard({ school, open, onClose }: { school: School; open: boolean; 
             {school.classes.length > 0 && (
               <>
                 <h3 className="school-label">classes</h3>
-                <ul className="school-classes">
-                  {school.classes.map((c) => (
-                    <li key={`${c.code} ${c.name}`}>
-                      <span className="school-code">{c.code}</span>
-                      <span>{c.name}</span>
-                    </li>
-                  ))}
-                </ul>
+                <ul className="school-classes">{shown.map(row)}</ul>
+                {rest.length > 0 && (
+                  <>
+                    {/* The rest stay in the page, hidden, so search engines and
+                        find-in-page still get every class. */}
+                    <ul className="school-classes" hidden={!all}>
+                      {rest.map(row)}
+                    </ul>
+                    <button type="button" className="school-more" aria-expanded={all} onClick={() => setAll(!all)}>
+                      {all ? 'show fewer' : `+ ${rest.length} more`}
+                    </button>
+                  </>
+                )}
               </>
             )}
             <div className="note-foot">
