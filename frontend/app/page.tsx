@@ -3,6 +3,8 @@ import { site } from '@/content/site'
 import { work } from '@/content/work'
 import { folders } from '@/content/projects'
 import { getPosts } from '@/lib/posts'
+import { schools } from '@/content/schools'
+import { Bio } from '@/components/bio'
 import { Backdrop } from '@/components/backdrop'
 import { BlogColumn } from '@/components/blog-rail'
 import { Decode } from '@/components/decode'
@@ -53,11 +55,7 @@ export default function Home() {
               <p className="role">{site.role}</p>
             </div>
           </div>
-          <div className="bio">
-            {site.bio.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
-          </div>
+          <Bio paragraphs={site.bio} schools={schools} />
           <SocialLinks links={links} />
         </header>
 

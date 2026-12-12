@@ -1,0 +1,32 @@
+[
+  {
+    "name": "San Jose State University",
+    "match": "San Jose State University",
+    "what": "Computer science",
+    "when": "",
+    "href": "https://www.sjsu.edu",
+    "classes": [
+      { "code": "CS 46B", "name": "Intro to Data Structures" },
+      { "code": "CS 47", "name": "Intro to Computer Systems" },
+      { "code": "CS 146", "name": "Data Structures & Algorithms" },
+      { "code": "CS 149", "name": "Operating Systems" },
+      { "code": "CS 151", "name": "Object-Oriented Design" },
+      { "code": "CS 157A", "name": "Database Management Systems" },
+      { "code": "CS 176", "name": "Intro to Social Network Analysis" },
+      { "code": "CS 185C", "name": "Advanced Practical Computing Topics" },
+      { "code": "MATH 39", "name": "Linear Algebra I" },
+      { "code": "MATH 42", "name": "Discrete Math" },
+      { "code": "MATH 142", "name": "Combinatorics" },
+      { "code": "MATH 161A", "name": "Applied Probability & Statistics I" },
+      { "code": "PHIL 134", "name": "Computers, Ethics & Society" }
+    ]
+  },
+  {
+    "name": "성균관대학교 · Sungkyunkwan University",
+    "match": "성균관대학교",
+    "what": "Artificial intelligence, study abroad for a semester",
+    "when": "",
+    "href": "https://www.skku.edu/eng/",
+    "classes": []
+  }
+]
