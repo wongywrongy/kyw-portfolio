@@ -42,6 +42,27 @@ content:
       - { name: title, label: Browser tab title, type: string }
       - { name: description, label: Search description, type: string }
 
+  - name: schools
+    label: Schools
+    type: file
+    path: frontend/content/schools.json
+    format: json
+    list: true
+    fields:
+      - { name: name, label: Name, type: string, required: true, description: 'Shown at the top of the card.' }
+      - { name: match, label: Words in the bio, type: string, required: true, description: 'The exact words in a bio paragraph that become clickable and open this card.' }
+      - { name: what, label: What you studied, type: string }
+      - { name: when, label: Years, type: string, description: 'Optional, e.g. 2023 to 2027' }
+      - { name: href, label: Link, type: string, description: 'Empty or a full https:// URL' }
+      - name: classes
+        label: Classes
+        type: object
+        list: true
+        description: Leave empty to show the card without a class list.
+        fields:
+          - { name: code, label: Code, type: string, description: 'e.g. CS 146' }
+          - { name: name, label: Class name, type: string }
+
   - name: work
     label: Work
     type: file
