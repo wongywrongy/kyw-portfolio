@@ -11,6 +11,8 @@ export type Project = {
   description: string
   awards: string[]
   stack: string[]
+  /** Who put the event on or backed it. Shown in the card. */
+  sponsors: string[]
   href?: string
 }
 
@@ -27,6 +29,7 @@ export const projects: Project[] = (data as Record<string, unknown>[]).map((p) =
   awards: list(p.awards),
   href: str(p.href),
   stack: list(p.stack),
+  sponsors: list(p.sponsors),
 }))
 
 validateHrefs('content/projects.json', projects)

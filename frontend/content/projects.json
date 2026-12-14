@@ -16,7 +16,7 @@
   {
     "name": "MatchaNotté",
     "category": "hackathons",
-    "event": "Personal Agents Hackathon | Notte x smol machines x traceroot",
+    "event": "YC Personal Agents Hackathon",
     "description": "Ops agent for a matcha catering business. One client email comes in and it books the event, restocks from the supplier under a spending guard, and staffs a barista.",
     "stack": [
       "Python",
@@ -26,6 +26,11 @@
       "smol machines",
       "Next.js",
       "Neon"
+    ],
+    "sponsors": [
+      "Notte",
+      "smol machines",
+      "traceroot"
     ],
     "href": "https://matchanotte-site.vercel.app/"
   },
@@ -44,6 +49,18 @@
       "SpacetimeDB",
       "Bitdeer AI"
     ],
+    "sponsors": [
+      "Annapurna Labs",
+      "Anthropic",
+      "Hyphenate",
+      "SpacetimeDB",
+      "Fetch AI",
+      "Microsoft",
+      "Supercell",
+      "Visa",
+      "Armadin",
+      "Bitdeer"
+    ],
     "href": "https://calhacks130-mjcc-kp697po4l-wongywrongys-projects.vercel.app/"
   },
   {
@@ -61,6 +78,19 @@
       "Gemini",
       "CRS Credit API"
     ],
+    "sponsors": [
+      "Major League Hacking",
+      "JFFVentures",
+      "Meta",
+      "IBM",
+      "Backboard",
+      "Medsender",
+      "Broxi AI",
+      "Actian",
+      "CRS",
+      "Upstreman",
+      "Shipyard"
+    ],
     "href": "https://sfhacks26.vercel.app/"
   },
   {
@@ -73,6 +103,11 @@
       "React",
       "NVIDIA Nemotron",
       "Nebius AI Cloud",
+      "Tavily"
+    ],
+    "sponsors": [
+      "Nebius",
+      "NVIDIA",
       "Tavily"
     ]
   },
@@ -87,6 +122,18 @@
       "Paypal API",
       "Render",
       "Multi Agent Systems"
+    ],
+    "sponsors": [
+      "PayPal",
+      "APIMatic",
+      "Render",
+      "Kernel",
+      "Channel3",
+      "Postman",
+      "Astropods",
+      "Elastic",
+      "AG Grid",
+      "Bryntum"
     ]
   },
   {
@@ -97,6 +144,17 @@
     "stack": [
       "Matter"
     ],
+    "sponsors": [
+      "Vexo",
+      "Google DeepMind",
+      "OpenAI",
+      "ElevenLabs",
+      "MiniMax",
+      "Stripe",
+      "Brex",
+      "Mastra",
+      "Superserve"
+    ],
     "href": "/blog/time-with-vexo"
   },
   {
@@ -105,6 +163,12 @@
     "event": "Fast Forward by Vercel",
     "description": "One-day hackathon from Vercel and Meta. A paper airplane project built on Meta's VR/AR track for their upcoming glasses.",
     "stack": [],
+    "sponsors": [
+      "Vercel",
+      "Meta",
+      "Shopify",
+      "Neon"
+    ],
     "href": "/blog/sf-tech-week-2026"
   },
   {
@@ -117,6 +181,13 @@
       "Top 30%, Dify challenge"
     ],
     "stack": [],
+    "sponsors": [
+      "Emergences Labs",
+      "TinyFish",
+      "Cresta",
+      "Dify",
+      "OpenArt"
+    ],
     "href": "/blog/sf-tech-week-2026"
   },
   {

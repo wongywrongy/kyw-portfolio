@@ -108,6 +108,7 @@ export function Explorer({ work, folders }: { work: Job[]; folders: Folder[] }) 
                       accent: true,
                     })),
                     ...(p.stack.length ? [{ key: 'built with', value: p.stack.join(', ') }] : []),
+                    ...(p.sponsors.length ? [{ key: 'sponsors', value: p.sponsors.join(', ') }] : []),
                   ]
                   const body = (
                     <>
@@ -120,9 +121,11 @@ export function Explorer({ work, folders }: { work: Job[]; folders: Folder[] }) 
                           // A row listed by its event keeps awards for the card.
                           <span className="entry-award">{p.awards[0].split(',')[0].split(' in ')[0].toLowerCase()}</span>
                         )}
-                        {(rows.length > 0 || p.href || p.event) && note !== id && (
+                        {/* The same + and – the folders use, so a row that opens says so,
+                            on a touch screen too. */}
+                        {(rows.length > 0 || p.href || p.event) && (
                           <span className="entry-go" aria-hidden="true">
-                            more →
+                            {note === id ? '–' : '+'}
                           </span>
                         )}
                       </span>
