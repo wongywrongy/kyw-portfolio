@@ -5,6 +5,9 @@ export type Project = {
   name: string
   /** The folder it is listed under on the homepage. */
   category: string
+  /** Where it was built, e.g. a hackathon. When set, the row leads with this
+   *  and the project itself is shown in the card that opens. */
+  event: string
   description: string
   awards: string[]
   stack: string[]
@@ -19,6 +22,7 @@ const list = (v: unknown) => (Array.isArray(v) ? v.map(str).filter(Boolean) : []
 export const projects: Project[] = (data as Record<string, unknown>[]).map((p) => ({
   name: str(p.name),
   category: str(p.category).trim().toLowerCase().replace(/\s+/g, ' ') || 'misc',
+  event: str(p.event).trim(),
   description: str(p.description),
   awards: list(p.awards),
   href: str(p.href),

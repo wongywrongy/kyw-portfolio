@@ -16,7 +16,8 @@
   {
     "name": "Sudo-KO",
     "category": "hackathons",
-    "description": "Cybersecurity simulation testing platform for large orchestrated systems. Cal Hacks 13.0.",
+    "event": "Cal Hacks 13.0",
+    "description": "Cybersecurity simulation testing platform for large orchestrated systems.",
     "awards": [
       "1st place, cybersecurity challenge, Cal Hacks 13.0",
       "7th place, Scrabble bot tournament, Cal Hacks 13.0"
@@ -32,7 +33,8 @@
   {
     "name": "CommonGround",
     "category": "hackathons",
-    "description": "Group tenant screening for shared rentals. SF Hacks 2026.",
+    "event": "SF Hacks 2026",
+    "description": "Group tenant screening for shared rentals.",
     "awards": [
       "2nd place, SF Hacks 2026"
     ],
@@ -48,7 +50,8 @@
   {
     "name": "SpecCheck",
     "category": "hackathons",
-    "description": "AI submittal reviewer that checks construction product sheets against the spec and tells you what to send instead. Nebius x NVIDIA Global AI Hackathon.",
+    "event": "Nebius x NVIDIA Global AI Hackathon",
+    "description": "AI submittal reviewer that checks construction product sheets against the spec and tells you what to send instead.",
     "stack": [
       "Python",
       "React",
@@ -60,7 +63,8 @@
   {
     "name": "Rally",
     "category": "hackathons",
-    "description": "A marketplace where AI shop agents bid for your order, capped at the price you approved in PayPal. PayPal AI Hackathon.",
+    "event": "PayPal AI Hackathon",
+    "description": "A marketplace where AI shop agents bid for your order, capped at the price you approved in PayPal.",
     "stack": [
       "Python",
       "React",
