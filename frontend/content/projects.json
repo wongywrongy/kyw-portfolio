@@ -14,6 +14,22 @@
     "href": "https://yunavero.com"
   },
   {
+    "name": "MatchaNotté",
+    "category": "hackathons",
+    "event": "YC Personal Agents Hackathon",
+    "description": "Ops agent for a matcha catering business. One client email comes in and it books the event, restocks from the supplier under a spending guard, and staffs a barista.",
+    "stack": [
+      "Python",
+      "OpenAI",
+      "Notte",
+      "traceroot",
+      "smol machines",
+      "Next.js",
+      "Neon"
+    ],
+    "href": "https://matchanotte-site.vercel.app/"
+  },
+  {
     "name": "Sudo-KO",
     "category": "hackathons",
     "event": "Cal Hacks 13.0",
@@ -72,6 +88,36 @@
       "Render",
       "Multi Agent Systems"
     ]
+  },
+  {
+    "name": "Vexo Hacks",
+    "category": "hackathons",
+    "event": "Vexo Hacks",
+    "description": "Integrated Vexo's wearable developer kit with the Matter protocol, so lights, screens and other devices respond to a hand wave or a single spoken command.",
+    "stack": [
+      "Matter"
+    ],
+    "href": "/blog/time-with-vexo"
+  },
+  {
+    "name": "Fast Forward by Vercel",
+    "category": "hackathons",
+    "event": "Fast Forward by Vercel",
+    "description": "One-day hackathon from Vercel and Meta. Built on Meta's VR/AR track for their upcoming glasses.",
+    "stack": [],
+    "href": "/blog/sf-tech-week-2026"
+  },
+  {
+    "name": "AI-Native Talent Hunt",
+    "category": "hackathons",
+    "event": "AI-Native Talent Hunt",
+    "description": "Three engineering-track challenges at the Emergences Labs x TinyFish talent hunt: a billing dispute policy workflow for Cresta, a reliability evaluation of a support assistant for Dify, and a context-selection algorithm for OpenArt.",
+    "awards": [
+      "Top 20%, Cresta challenge",
+      "Top 30%, Dify challenge"
+    ],
+    "stack": [],
+    "href": "/blog/sf-tech-week-2026"
   },
   {
     "name": "Homelab",

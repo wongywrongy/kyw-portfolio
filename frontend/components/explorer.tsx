@@ -145,7 +145,7 @@ export function Explorer({ work, folders }: { work: Job[]; folders: Folder[] }) 
                       </button>
                       <Note
                         open={note === id}
-                        title={p.event ? p.name : undefined}
+                        title={p.event && p.event !== p.name ? p.name : undefined}
                         text={p.event ? p.description : undefined}
                         rows={rows}
                         href={p.href}
