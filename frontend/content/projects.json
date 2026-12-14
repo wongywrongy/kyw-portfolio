@@ -16,7 +16,7 @@
   {
     "name": "MatchaNotté",
     "category": "hackathons",
-    "event": "Personal Agents Hackathon | Notte x smol machines x traceroot",
+    "event": "YC Personal Agents Hackathon",
     "description": "Ops agent for a matcha catering business. One client email comes in and it books the event, restocks from the supplier under a spending guard, and staffs a barista.",
     "stack": [
       "Python",
