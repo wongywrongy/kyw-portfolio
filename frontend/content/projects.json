@@ -27,6 +27,11 @@
       "Next.js",
       "Neon"
     ],
+    "sponsors": [
+      "Notte",
+      "smol machines",
+      "traceroot"
+    ],
     "href": "https://matchanotte-site.vercel.app/"
   },
   {
@@ -43,6 +48,11 @@
       "React",
       "SpacetimeDB",
       "Bitdeer AI"
+    ],
+    "sponsors": [
+      "SpacetimeDB",
+      "Armadin",
+      "Bitdeer"
     ],
     "href": "https://calhacks130-mjcc-kp697po4l-wongywrongys-projects.vercel.app/"
   },
@@ -74,6 +84,11 @@
       "NVIDIA Nemotron",
       "Nebius AI Cloud",
       "Tavily"
+    ],
+    "sponsors": [
+      "Nebius",
+      "NVIDIA",
+      "Tavily"
     ]
   },
   {
@@ -87,6 +102,18 @@
       "Paypal API",
       "Render",
       "Multi Agent Systems"
+    ],
+    "sponsors": [
+      "PayPal",
+      "APIMatic",
+      "Render",
+      "Kernel",
+      "Channel3",
+      "Postman",
+      "Astropods",
+      "Elastic",
+      "AG Grid",
+      "Bryntum"
     ]
   },
   {
@@ -97,6 +124,9 @@
     "stack": [
       "Matter"
     ],
+    "sponsors": [
+      "Vexo"
+    ],
     "href": "/blog/time-with-vexo"
   },
   {
@@ -105,6 +135,12 @@
     "event": "Fast Forward by Vercel",
     "description": "One-day hackathon from Vercel and Meta. A paper airplane project built on Meta's VR/AR track for their upcoming glasses.",
     "stack": [],
+    "sponsors": [
+      "Vercel",
+      "Meta",
+      "Shopify",
+      "Neon"
+    ],
     "href": "/blog/sf-tech-week-2026"
   },
   {
@@ -117,6 +153,13 @@
       "Top 30%, Dify challenge"
     ],
     "stack": [],
+    "sponsors": [
+      "Emergences Labs",
+      "TinyFish",
+      "Cresta",
+      "Dify",
+      "OpenArt"
+    ],
     "href": "/blog/sf-tech-week-2026"
   },
   {

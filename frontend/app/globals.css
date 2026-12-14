@@ -708,30 +708,17 @@ a.card:focus-visible {
 .entry-go {
   margin-left: auto;
   flex-shrink: 0;
-  white-space: nowrap;
-  font-size: 14px;
-  color: var(--text-3);
-  opacity: 0;
-  transform: translateX(-4px);
-  transition:
-    opacity 150ms ease,
-    transform 200ms var(--ease-out);
-}
-.entry:focus-visible .entry-go {
-  opacity: 1;
-  transform: none;
+  width: 16px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--accent);
 }
 .entry-desc {
   display: block;
   font-size: 15px;
   line-height: 1.65;
   color: var(--text-2);
-}
-/* No hover on touch screens, so the hint would only take up room. */
-@media (hover: none) {
-  .entry-go {
-    display: none;
-  }
 }
 
 .note {
@@ -1020,10 +1007,6 @@ a.card:focus-visible {
   .entry:hover .entry-name,
   .cover:hover .cover-title {
     color: var(--accent-text);
-  }
-  .entry:hover .entry-go {
-    opacity: 1;
-    transform: none;
   }
   .prose-post a:hover {
     text-decoration-color: var(--text);

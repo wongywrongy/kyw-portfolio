@@ -92,4 +92,5 @@ content:
       - { name: description, label: Description, type: text, required: true }
       - { name: awards, label: Awards, type: string, list: true, description: 'e.g. 2nd place, SF Hacks 2026. The first one shows in brackets beside the name.' }
       - { name: stack, label: Stack, type: string, list: true }
+      - { name: sponsors, label: Sponsors, type: string, list: true, description: 'Optional. For a hackathon, who ran or backed it. Shown in the card.' }
       - { name: href, label: Link, type: string, description: 'Empty, a full https:// URL, or a site path like /blog/my-post' }
