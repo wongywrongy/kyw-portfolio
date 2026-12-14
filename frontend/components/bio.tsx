@@ -92,7 +92,16 @@ function SchoolCard({ school, open, onClose }: { school: School; open: boolean; 
   const row = (c: School['classes'][number]) => (
     <li key={`${c.code} ${c.name}`}>
       <span className="school-code">{c.code}</span>
-      <span>{c.name}</span>
+      <span>
+        {c.href ? (
+          <a href={c.href} className="ink-link" target="_blank" rel="noopener noreferrer">
+            {c.name}
+          </a>
+        ) : (
+          c.name
+        )}
+        {c.about && <span className="school-about">{c.about}</span>}
+      </span>
     </li>
   )
   return (
@@ -124,13 +133,7 @@ function SchoolCard({ school, open, onClose }: { school: School; open: boolean; 
               </>
             )}
             <div className="note-foot">
-              {school.href ? (
-                <a href={school.href} className="ink-link" target="_blank" rel="noopener noreferrer">
-                  Visit ↗
-                </a>
-              ) : (
-                <span />
-              )}
+              <span />
               <button type="button" className="note-close" onClick={onClose}>
                 close
               </button>

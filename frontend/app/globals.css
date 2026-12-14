@@ -836,6 +836,20 @@ a.card:focus-visible {
   line-height: 1.7;
   color: var(--text-2);
 }
+.school-classes .ink-link {
+  color: inherit;
+  text-decoration-color: var(--rule);
+}
+.school-about {
+  display: block;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-3);
+}
+/* A single class reads better across the whole card. */
+.school-classes:has(li:only-child) {
+  grid-template-columns: 1fr;
+}
 .school-classes[hidden] {
   display: none;
 }
@@ -986,6 +1000,10 @@ a.card:focus-visible {
   }
   .bracket:hover .bracket-mark:last-child {
     transform: translateX(2px);
+  }
+  .school-classes .ink-link:hover {
+    color: var(--accent-text);
+    text-decoration-color: var(--accent);
   }
   .ink-link:hover,
   .entry:hover .entry-name,

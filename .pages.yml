@@ -53,7 +53,6 @@ content:
       - { name: match, label: Words in the bio, type: string, required: true, description: 'The exact words in a bio paragraph that become clickable and open this card.' }
       - { name: what, label: What you studied, type: string }
       - { name: when, label: Years, type: string, description: 'Optional, e.g. 2023 to 2027' }
-      - { name: href, label: Link, type: string, description: 'Empty or a full https:// URL' }
       - name: classes
         label: Classes
         type: object
@@ -62,6 +61,8 @@ content:
         fields:
           - { name: code, label: Code, type: string, description: 'e.g. CS 146' }
           - { name: name, label: Class name, type: string }
+          - { name: href, label: Course page, type: string, description: 'The school''s own page for the course. Empty or a full https:// URL; empty leaves the name as plain text.' }
+          - { name: about, label: About, type: string, description: 'Optional. One line shown under the class name.' }
           - { name: featured, label: Featured, type: boolean, description: 'Featured classes show straight away; the rest sit behind a "+ N more" link. With none featured, all show.' }
 
   - name: work
