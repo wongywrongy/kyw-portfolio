@@ -26,7 +26,7 @@
     "what": "Artificial intelligence, study abroad for a semester",
     "when": "",
     "classes": [
-      {"code": "GCO2013", "name": "Ethical Issues in AI", "featured": false, "href": "", "about": "Real-world cases of AI's impact on society, and the issues to address when building AI systems."}
+      {"code": "COM3022", "name": "Artificial Intelligence", "featured": false, "href": "", "about": ""}
     ]
   }
 ]
