@@ -89,7 +89,9 @@ content:
       - { name: name, label: Name, type: string, required: true }
       - { name: category, label: Folder, type: string, description: 'The folder it is listed under on the homepage, e.g. products, hackathons, badminton, infra & open source. Folders appear in the order they are first used.' }
       - { name: event, label: Event, type: string, description: 'Optional, e.g. Cal Hacks 13.0. When set, the row shows the event and the project name and description appear in the card that opens.' }
+      - { name: date, label: Date, type: string, description: 'Optional, in numbers: 10.23.2026, 10.23–10.25.2026 or 10.2026. Shown under the name.' }
       - { name: description, label: Description, type: text, required: true }
+      - { name: details, label: More detail, type: text, description: 'Optional. A few more sentences shown in the card that opens.' }
       - { name: awards, label: Awards, type: string, list: true, description: 'e.g. 2nd place, SF Hacks 2026. The first one shows in brackets beside the name.' }
       - { name: stack, label: Stack, type: string, list: true }
       - { name: sponsors, label: Sponsors, type: string, list: true, description: 'Optional. For a hackathon, who ran or backed it. Shown in the card.' }

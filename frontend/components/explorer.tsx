@@ -134,12 +134,13 @@ export function Explorer({ work, folders }: { work: Job[]; folders: Folder[] }) 
                         )}
                         {/* The same + and – the folders use, so a row that opens says so,
                             on a touch screen too. */}
-                        {(rows.length > 0 || p.href || p.event) && (
+                        {(rows.length > 0 || p.href || p.event || p.details) && (
                           <span className="entry-go" aria-hidden="true">
                             {note === id ? '–' : '+'}
                           </span>
                         )}
                       </span>
+                      {p.date && <span className="entry-date">{p.date}</span>}
                       {/* An entry listed by its event keeps the project for the card. */}
                       {!p.event && <span className="entry-desc">{p.description}</span>}
                     </>
@@ -151,7 +152,7 @@ export function Explorer({ work, folders }: { work: Job[]; folders: Folder[] }) 
                   const step = tucked ? pi - shown : pi
                   const style = { animationDelay: `${Math.min(step * 35, 280)}ms` }
                   const hide = tucked && !showAll
-                  if (rows.length === 0 && !p.href && !p.event) {
+                  if (rows.length === 0 && !p.href && !p.event && !p.details) {
                     return (
                       <div key={p.name} className="project" style={style} hidden={hide}>
                         {body}
@@ -167,6 +168,7 @@ export function Explorer({ work, folders }: { work: Job[]; folders: Folder[] }) 
                         open={note === id}
                         title={p.event && p.event !== p.name ? p.name : undefined}
                         text={p.event ? p.description : undefined}
+                        details={p.details}
                         rows={rows}
                         href={p.href}
                         onClose={() => setNote(null)}
@@ -209,6 +211,7 @@ function Note({
   open,
   title,
   text,
+  details,
   rows,
   href,
   onClose,
@@ -216,6 +219,7 @@ function Note({
   open: boolean
   title?: string
   text?: string
+  details?: string
   rows: Row[]
   href?: string
   onClose: () => void
@@ -227,6 +231,7 @@ function Note({
         <div className="note-in">
           {title && <p className="note-title">{title}</p>}
           {text && <p className="note-text">{text}</p>}
+          {details && <p className="note-text">{details}</p>}
           {rows.map((row) => (
             <div key={row.value} className="note-row">
               <span className="note-key">{row.key}</span>
