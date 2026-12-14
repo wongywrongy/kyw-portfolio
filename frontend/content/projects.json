@@ -3,6 +3,7 @@
     "name": "Yunavero",
     "category": "products",
     "description": "Tournament operations software for badminton, used for events between SJSU, UC Berkeley, UCSC and Stanford.",
+    "details": "Players enter and pay online, the desk builds seeded draws or team meets, calls matches and records results across every court, and re-plans the day in one step when it runs late. Players follow their court and start time on their phones, and one link puts live scores on a venue TV.",
     "stack": [
       "OR-Tools",
       "FastAPI",
@@ -17,6 +18,7 @@
     "name": "MatchaNotté",
     "category": "hackathons",
     "event": "YC Personal Agents Hackathon",
+    "date": "12.13.2026",
     "description": "Ops agent for a matcha catering business that books the event, restocks supplies and staffs a barista from one client email.",
     "stack": [
       "Python",
@@ -39,9 +41,32 @@
     "href": "https://matchanotte-site.vercel.app/"
   },
   {
+    "name": "YC VexoHacks",
+    "category": "hackathons",
+    "event": "YC VexoHacks",
+    "date": "11.14.2026",
+    "description": "Matter integration for Vexo's wearable developer kit that controls lights, screens and other devices with a hand wave or a spoken command.",
+    "stack": [
+      "Matter"
+    ],
+    "sponsors": [
+      "Vexo",
+      "Google DeepMind",
+      "OpenAI",
+      "ElevenLabs",
+      "MiniMax",
+      "Stripe",
+      "Brex",
+      "Mastra",
+      "Superserve"
+    ],
+    "href": "/blog/time-with-vexo"
+  },
+  {
     "name": "Sudo-KO",
     "category": "hackathons",
     "event": "Cal Hacks 13.0",
+    "date": "10.23–10.25.2026",
     "description": "Cybersecurity simulation platform where defender agents find and isolate vulnerabilities as an attacking swarm targets a fleet of 200 drones.",
     "awards": [
       "1st place, cybersecurity challenge, Cal Hacks 13.0",
@@ -106,9 +131,98 @@
     "href": "https://calhacks130-mjcc-kp697po4l-wongywrongys-projects.vercel.app/"
   },
   {
+    "name": "SpecCheck",
+    "category": "hackathons",
+    "event": "Nebius x NVIDIA Global AI Hackathon",
+    "date": "10.2026",
+    "description": "AI submittal reviewer that checks construction product sheets against the spec and tells you what to send instead.",
+    "stack": [
+      "Python",
+      "React",
+      "NVIDIA Nemotron",
+      "Nebius AI Cloud",
+      "Tavily"
+    ],
+    "sponsors": [
+      "Nebius",
+      "NVIDIA",
+      "Tavily"
+    ]
+  },
+  {
+    "name": "Fast Forward by Vercel",
+    "category": "hackathons",
+    "event": "Fast Forward by Vercel",
+    "date": "10.14.2026",
+    "description": "Paper airplane project for Meta's upcoming glasses, built on the VR/AR track of a one-day hackathon.",
+    "stack": [],
+    "sponsors": [
+      "Vercel",
+      "Meta",
+      "Shopify",
+      "Neon"
+    ],
+    "href": "/blog/sf-tech-week-2026"
+  },
+  {
+    "name": "AI-Native Talent Hunt",
+    "category": "hackathons",
+    "event": "AI-Native Talent Hunt",
+    "date": "10.11.2026",
+    "description": "Three hiring challenges for Cresta, Dify and OpenArt: a billing dispute workflow, a support assistant evaluation and a context-selection algorithm.",
+    "awards": [
+      "Top 20%, Cresta challenge",
+      "Top 30%, Dify challenge"
+    ],
+    "stack": [],
+    "sponsors": [
+      "Emergences Labs",
+      "TinyFish",
+      "OpenAI",
+      "Cresta",
+      "Dify",
+      "OpenArt",
+      "Gen Digital",
+      "Zingage",
+      "OpusClip",
+      "Gruve",
+      "CREAO",
+      "Smithfield Foods"
+    ],
+    "href": "/blog/sf-tech-week-2026"
+  },
+  {
+    "name": "Rally",
+    "category": "hackathons",
+    "event": "PayPal AI Hackathon",
+    "date": "10.01–11.12.2026",
+    "description": "Marketplace where AI shop agents bid for your order, capped at the price you approved in PayPal.",
+    "stack": [
+      "Python",
+      "React",
+      "Paypal API",
+      "Render",
+      "Multi Agent Systems"
+    ],
+    "sponsors": [
+      "PayPal",
+      "AG Grid",
+      "APIMatic",
+      "Astropods",
+      "Bryntum",
+      "Channel3",
+      "Elastic",
+      "Kernel",
+      "Postman",
+      "Render",
+      "Zapier"
+    ]
+  },
+  {
     "name": "CommonGround",
     "category": "hackathons",
     "event": "SF Hacks 2026",
+    "date": "02.13–02.15.2026",
     "description": "Group tenant screening for shared rentals that underwrites a whole household as one financial unit instead of one applicant at a time.",
     "awards": [
       "2nd place, SF Hacks 2026"
@@ -142,114 +256,10 @@
     "href": "https://sfhacks26.vercel.app/"
   },
   {
-    "name": "SpecCheck",
-    "category": "hackathons",
-    "event": "Nebius x NVIDIA Global AI Hackathon",
-    "description": "AI submittal reviewer that checks construction product sheets against the spec and tells you what to send instead.",
-    "stack": [
-      "Python",
-      "React",
-      "NVIDIA Nemotron",
-      "Nebius AI Cloud",
-      "Tavily"
-    ],
-    "sponsors": [
-      "Nebius",
-      "NVIDIA",
-      "Tavily"
-    ]
-  },
-  {
-    "name": "Rally",
-    "category": "hackathons",
-    "event": "PayPal AI Hackathon",
-    "description": "Marketplace where AI shop agents bid for your order, capped at the price you approved in PayPal.",
-    "stack": [
-      "Python",
-      "React",
-      "Paypal API",
-      "Render",
-      "Multi Agent Systems"
-    ],
-    "sponsors": [
-      "PayPal",
-      "AG Grid",
-      "APIMatic",
-      "Astropods",
-      "Bryntum",
-      "Channel3",
-      "Elastic",
-      "Kernel",
-      "Postman",
-      "Render",
-      "Zapier"
-    ]
-  },
-  {
-    "name": "YC VexoHacks",
-    "category": "hackathons",
-    "event": "YC VexoHacks",
-    "description": "Matter integration for Vexo's wearable developer kit that controls lights, screens and other devices with a hand wave or a spoken command.",
-    "stack": [
-      "Matter"
-    ],
-    "sponsors": [
-      "Vexo",
-      "Google DeepMind",
-      "OpenAI",
-      "ElevenLabs",
-      "MiniMax",
-      "Stripe",
-      "Brex",
-      "Mastra",
-      "Superserve"
-    ],
-    "href": "/blog/time-with-vexo"
-  },
-  {
-    "name": "Fast Forward by Vercel",
-    "category": "hackathons",
-    "event": "Fast Forward by Vercel",
-    "description": "Paper airplane project for Meta's upcoming glasses, built on the VR/AR track of a one-day hackathon.",
-    "stack": [],
-    "sponsors": [
-      "Vercel",
-      "Meta",
-      "Shopify",
-      "Neon"
-    ],
-    "href": "/blog/sf-tech-week-2026"
-  },
-  {
-    "name": "AI-Native Talent Hunt",
-    "category": "hackathons",
-    "event": "AI-Native Talent Hunt",
-    "description": "Three hiring challenges for Cresta, Dify and OpenArt: a billing dispute workflow, a support assistant evaluation and a context-selection algorithm.",
-    "awards": [
-      "Top 20%, Cresta challenge",
-      "Top 30%, Dify challenge"
-    ],
-    "stack": [],
-    "sponsors": [
-      "Emergences Labs",
-      "TinyFish",
-      "OpenAI",
-      "Cresta",
-      "Dify",
-      "OpenArt",
-      "Gen Digital",
-      "Zingage",
-      "OpusClip",
-      "Gruve",
-      "CREAO",
-      "Smithfield Foods"
-    ],
-    "href": "/blog/sf-tech-week-2026"
-  },
-  {
     "name": "Homelab",
     "category": "infra & open source",
     "description": "Three-node home and office infrastructure. Hosts services for multiple users and local AI inference.",
+    "details": "Runs this site too: GitHub Actions builds the image, Argo CD rolls it out on a K3s cluster, and a Cloudflare Tunnel serves it.",
     "stack": [
       "Docker",
       "Tailscale",

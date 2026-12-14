@@ -737,6 +737,13 @@ a.card:focus-visible {
   font-size: 13px;
   color: var(--accent);
 }
+.entry-date {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text-3);
+}
 .entry-desc {
   display: block;
   font-size: 15px;
