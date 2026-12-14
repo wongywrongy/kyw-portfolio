@@ -585,6 +585,11 @@ a.card:focus-visible {
   white-space: pre;
   transition: color 150ms ease;
 }
+/* A long project or event name wraps instead of running off a phone. */
+.project .entry-name {
+  min-width: 0;
+  white-space: pre-wrap;
+}
 .job-role {
   flex: 1;
   min-width: 0;
