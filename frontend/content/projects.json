@@ -16,7 +16,7 @@
   {
     "name": "MatchaNotté",
     "category": "hackathons",
-    "event": "YC Personal Agents Hackathon",
+    "event": "Personal Agents Hackathon | Notte x smol machines x traceroot",
     "description": "Ops agent for a matcha catering business. One client email comes in and it books the event, restocks from the supplier under a spending guard, and staffs a barista.",
     "stack": [
       "Python",
@@ -90,9 +90,9 @@
     ]
   },
   {
-    "name": "Vexo Hacks",
+    "name": "YC VexoHacks",
     "category": "hackathons",
-    "event": "Vexo Hacks",
+    "event": "YC VexoHacks",
     "description": "Integrated Vexo's wearable developer kit with the Matter protocol, so lights, screens and other devices respond to a hand wave or a single spoken command.",
     "stack": [
       "Matter"
@@ -103,7 +103,7 @@
     "name": "Fast Forward by Vercel",
     "category": "hackathons",
     "event": "Fast Forward by Vercel",
-    "description": "One-day hackathon from Vercel and Meta. Built on Meta's VR/AR track for their upcoming glasses.",
+    "description": "One-day hackathon from Vercel and Meta. A paper airplane project built on Meta's VR/AR track for their upcoming glasses.",
     "stack": [],
     "href": "/blog/sf-tech-week-2026"
   },
