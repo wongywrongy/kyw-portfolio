@@ -702,6 +702,8 @@ a.card:focus-visible {
 }
 .entry-go {
   margin-left: auto;
+  flex-shrink: 0;
+  white-space: nowrap;
   font-size: 14px;
   color: var(--text-3);
   opacity: 0;
@@ -744,6 +746,10 @@ a.card:focus-visible {
   margin-top: 4px;
   padding: 8px 0 2px;
   border-top: 1px dashed var(--rule);
+}
+.note-title {
+  font-weight: 600;
+  color: var(--text);
 }
 .note-text {
   margin-bottom: 10px;

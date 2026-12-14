@@ -88,6 +88,7 @@ content:
     fields:
       - { name: name, label: Name, type: string, required: true }
       - { name: category, label: Folder, type: string, description: 'The folder it is listed under on the homepage, e.g. products, hackathons, badminton, infra & open source. Folders appear in the order they are first used.' }
+      - { name: event, label: Event, type: string, description: 'Optional, e.g. Cal Hacks 13.0. When set, the row shows the event and the project name and description appear in the card that opens.' }
       - { name: description, label: Description, type: text, required: true }
       - { name: awards, label: Awards, type: string, list: true, description: 'e.g. 2nd place, SF Hacks 2026. The first one shows in brackets beside the name.' }
       - { name: stack, label: Stack, type: string, list: true }

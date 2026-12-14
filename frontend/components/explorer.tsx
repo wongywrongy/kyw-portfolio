@@ -113,23 +113,24 @@ export function Explorer({ work, folders }: { work: Job[]; folders: Folder[] }) 
                     <>
                       <span className="entry-top">
                         <span className="entry-name">
-                          <Decode text={p.name} />
+                          <Decode text={p.event || p.name} />
                         </span>
                         {p.awards[0] && (
                           // "2nd place in Mixed Doubles, 2024 …" shows as "2nd place".
                           <span className="entry-award">{p.awards[0].split(',')[0].split(' in ')[0].toLowerCase()}</span>
                         )}
-                        {(rows.length > 0 || p.href) && note !== id && (
+                        {(rows.length > 0 || p.href || p.event) && note !== id && (
                           <span className="entry-go" aria-hidden="true">
                             more →
                           </span>
                         )}
                       </span>
-                      <span className="entry-desc">{p.description}</span>
+                      {/* An entry listed by its event keeps the project for the card. */}
+                      {!p.event && <span className="entry-desc">{p.description}</span>}
                     </>
                   )
                   const style = { animationDelay: `${pi * 40}ms` }
-                  if (rows.length === 0 && !p.href) {
+                  if (rows.length === 0 && !p.href && !p.event) {
                     return (
                       <div key={p.name} className="project" style={style}>
                         {body}
@@ -141,7 +142,14 @@ export function Explorer({ work, folders }: { work: Job[]; folders: Folder[] }) 
                       <button type="button" className="entry project" style={style} aria-expanded={note === id} onClick={toggle(id)}>
                         {body}
                       </button>
-                      <Note open={note === id} rows={rows} href={p.href} onClose={() => setNote(null)} />
+                      <Note
+                        open={note === id}
+                        title={p.event ? p.name : undefined}
+                        text={p.event ? p.description : undefined}
+                        rows={rows}
+                        href={p.href}
+                        onClose={() => setNote(null)}
+                      />
                     </div>
                   )
                 })}
@@ -161,12 +169,14 @@ export function Explorer({ work, folders }: { work: Job[]; folders: Folder[] }) 
  */
 function Note({
   open,
+  title,
   text,
   rows,
   href,
   onClose,
 }: {
   open: boolean
+  title?: string
   text?: string
   rows: Row[]
   href?: string
@@ -177,6 +187,7 @@ function Note({
     <div className="note" inert={!open}>
       <div className="note-clip">
         <div className="note-in">
+          {title && <p className="note-title">{title}</p>}
           {text && <p className="note-text">{text}</p>}
           {rows.map((row) => (
             <div key={row.value} className="note-row">
