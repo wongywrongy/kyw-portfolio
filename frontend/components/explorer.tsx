@@ -115,8 +115,9 @@ export function Explorer({ work, folders }: { work: Job[]; folders: Folder[] }) 
                         <span className="entry-name">
                           <Decode text={p.event || p.name} />
                         </span>
-                        {p.awards[0] && (
+                        {p.awards[0] && !p.event && (
                           // "2nd place in Mixed Doubles, 2024 …" shows as "2nd place".
+                          // A row listed by its event keeps awards for the card.
                           <span className="entry-award">{p.awards[0].split(',')[0].split(' in ')[0].toLowerCase()}</span>
                         )}
                         {(rows.length > 0 || p.href || p.event) && note !== id && (
