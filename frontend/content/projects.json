@@ -17,7 +17,7 @@
     "name": "MatchaNotté",
     "category": "hackathons",
     "event": "YC Personal Agents Hackathon",
-    "description": "Ops agent for a matcha catering business. One client email comes in and it books the event, restocks from the supplier under a spending guard, and staffs a barista.",
+    "description": "Ops agent for a matcha catering business that books the event, restocks supplies and staffs a barista from one client email.",
     "stack": [
       "Python",
       "OpenAI",
@@ -30,7 +30,11 @@
     "sponsors": [
       "Notte",
       "smol machines",
-      "traceroot"
+      "traceroot",
+      "BuilderBase",
+      "OpenAI",
+      "Primitive",
+      "Photon"
     ],
     "href": "https://matchanotte-site.vercel.app/"
   },
@@ -38,7 +42,7 @@
     "name": "Sudo-KO",
     "category": "hackathons",
     "event": "Cal Hacks 13.0",
-    "description": "Cybersecurity simulation testing platform for large orchestrated systems.",
+    "description": "Cybersecurity simulation platform where defender agents find and isolate vulnerabilities as an attacking swarm targets a fleet of 200 drones.",
     "awards": [
       "1st place, cybersecurity challenge, Cal Hacks 13.0",
       "7th place, Scrabble bot tournament, Cal Hacks 13.0"
@@ -58,8 +62,46 @@
       "Microsoft",
       "Supercell",
       "Visa",
+      "AfterQuery",
+      "Apify",
       "Armadin",
-      "Bitdeer"
+      "Bitdeer",
+      "Bright Data",
+      "Cartesia",
+      "Convex",
+      "Creao AI",
+      "Elastic",
+      "Factory AI",
+      "Meta",
+      "a16z",
+      "Atlassian",
+      "Canva",
+      "Capital One",
+      "Citadel",
+      "Coinbase",
+      "Council Health",
+      "CRS Credit",
+      "D.E. Shaw Group",
+      "Decagon",
+      "Engramme AI",
+      "Figma",
+      "Greptile",
+      "Jane Street",
+      "Listen Labs",
+      "Moonpay",
+      "Moss",
+      "Notability",
+      "Runpod",
+      "Savvy",
+      "Scale AI",
+      "Y Combinator",
+      "Adobe",
+      "MLH",
+      "Fung Institute",
+      "Jukebox",
+      "Illumio",
+      "The House Fund",
+      "Wajo AI"
     ],
     "href": "https://calhacks130-mjcc-kp697po4l-wongywrongys-projects.vercel.app/"
   },
@@ -67,7 +109,7 @@
     "name": "CommonGround",
     "category": "hackathons",
     "event": "SF Hacks 2026",
-    "description": "Group tenant screening for shared rentals.",
+    "description": "Group tenant screening for shared rentals that underwrites a whole household as one financial unit instead of one applicant at a time.",
     "awards": [
       "2nd place, SF Hacks 2026"
     ],
@@ -89,7 +131,13 @@
       "Actian",
       "CRS",
       "Upstreman",
-      "Shipyard"
+      "Shipyard",
+      "Celsius",
+      "Red Bull",
+      "Poppi",
+      "Monster",
+      "Bloom",
+      "GST Living Foods"
     ],
     "href": "https://sfhacks26.vercel.app/"
   },
@@ -115,7 +163,7 @@
     "name": "Rally",
     "category": "hackathons",
     "event": "PayPal AI Hackathon",
-    "description": "A marketplace where AI shop agents bid for your order, capped at the price you approved in PayPal.",
+    "description": "Marketplace where AI shop agents bid for your order, capped at the price you approved in PayPal.",
     "stack": [
       "Python",
       "React",
@@ -125,22 +173,23 @@
     ],
     "sponsors": [
       "PayPal",
-      "APIMatic",
-      "Render",
-      "Kernel",
-      "Channel3",
-      "Postman",
-      "Astropods",
-      "Elastic",
       "AG Grid",
-      "Bryntum"
+      "APIMatic",
+      "Astropods",
+      "Bryntum",
+      "Channel3",
+      "Elastic",
+      "Kernel",
+      "Postman",
+      "Render",
+      "Zapier"
     ]
   },
   {
     "name": "YC VexoHacks",
     "category": "hackathons",
     "event": "YC VexoHacks",
-    "description": "Integrated Vexo's wearable developer kit with the Matter protocol, so lights, screens and other devices respond to a hand wave or a single spoken command.",
+    "description": "Matter integration for Vexo's wearable developer kit that controls lights, screens and other devices with a hand wave or a spoken command.",
     "stack": [
       "Matter"
     ],
@@ -161,7 +210,7 @@
     "name": "Fast Forward by Vercel",
     "category": "hackathons",
     "event": "Fast Forward by Vercel",
-    "description": "One-day hackathon from Vercel and Meta. A paper airplane project built on Meta's VR/AR track for their upcoming glasses.",
+    "description": "Paper airplane project for Meta's upcoming glasses, built on the VR/AR track of a one-day hackathon.",
     "stack": [],
     "sponsors": [
       "Vercel",
@@ -175,7 +224,7 @@
     "name": "AI-Native Talent Hunt",
     "category": "hackathons",
     "event": "AI-Native Talent Hunt",
-    "description": "Three engineering-track challenges at the Emergences Labs x TinyFish talent hunt: a billing dispute policy workflow for Cresta, a reliability evaluation of a support assistant for Dify, and a context-selection algorithm for OpenArt.",
+    "description": "Three hiring challenges for Cresta, Dify and OpenArt: a billing dispute workflow, a support assistant evaluation and a context-selection algorithm.",
     "awards": [
       "Top 20%, Cresta challenge",
       "Top 30%, Dify challenge"
@@ -184,9 +233,16 @@
     "sponsors": [
       "Emergences Labs",
       "TinyFish",
+      "OpenAI",
       "Cresta",
       "Dify",
-      "OpenArt"
+      "OpenArt",
+      "Gen Digital",
+      "Zingage",
+      "OpusClip",
+      "Gruve",
+      "CREAO",
+      "Smithfield Foods"
     ],
     "href": "/blog/sf-tech-week-2026"
   },

@@ -5,7 +5,12 @@ import { Decode } from '@/components/decode'
 import type { Job } from '@/content/work'
 import type { Folder } from '@/content/projects'
 
-type Row = { key: string; value: string; accent?: boolean }
+type Row = { key: string; value: string; accent?: boolean; list?: string[] }
+
+/** A folder longer than this shows its first few entries and a "+ N more". */
+const FOLDER_SHOWN = 4
+/** A long list in a card (sponsors) shows this many names, then "+ N more". */
+const LIST_SHOWN = 8
 
 /**
  * Work and Experience as plain lists. Experience is grouped into folders that
@@ -16,6 +21,8 @@ export function Explorer({ work, folders }: { work: Job[]; folders: Folder[] }) 
   const [open, setOpen] = useState<Record<string, boolean>>(() =>
     Object.fromEntries(folders.map((f, i) => [f.name, i < 2])),
   )
+  // Folders showing every entry, past the first few.
+  const [all, setAll] = useState<Record<string, boolean>>({})
   // The entry whose note card is out, if any.
   const [note, setNote] = useState<string | null>(null)
   const opener = useRef<HTMLElement | null>(null)
@@ -82,6 +89,10 @@ export function Explorer({ work, folders }: { work: Job[]; folders: Folder[] }) 
         <h2 className="block-label">experience</h2>
         {folders.map((folder) => {
           const isOpen = open[folder.name]
+          // One entry over the limit isn't worth a "+ 1 more".
+          const shown = folder.items.length > FOLDER_SHOWN + 1 ? FOLDER_SHOWN : folder.items.length
+          const rest = folder.items.length - shown
+          const showAll = all[folder.name] ?? false
           return (
             <div key={folder.name}>
               <button
@@ -108,7 +119,7 @@ export function Explorer({ work, folders }: { work: Job[]; folders: Folder[] }) 
                       accent: true,
                     })),
                     ...(p.stack.length ? [{ key: 'built with', value: p.stack.join(', ') }] : []),
-                    ...(p.sponsors.length ? [{ key: 'sponsors', value: p.sponsors.join(', ') }] : []),
+                    ...(p.sponsors.length ? [{ key: 'sponsors', value: p.sponsors.join(', '), list: p.sponsors }] : []),
                   ]
                   const body = (
                     <>
@@ -133,16 +144,22 @@ export function Explorer({ work, folders }: { work: Job[]; folders: Folder[] }) 
                       {!p.event && <span className="entry-desc">{p.description}</span>}
                     </>
                   )
-                  const style = { animationDelay: `${pi * 40}ms` }
+                  // Entries past the first few stay in the page, hidden, until asked for.
+                  // They come in one after another, quickly enough that a long list
+                  // never keeps you waiting.
+                  const tucked = pi >= shown
+                  const step = tucked ? pi - shown : pi
+                  const style = { animationDelay: `${Math.min(step * 35, 280)}ms` }
+                  const hide = tucked && !showAll
                   if (rows.length === 0 && !p.href && !p.event) {
                     return (
-                      <div key={p.name} className="project" style={style}>
+                      <div key={p.name} className="project" style={style} hidden={hide}>
                         {body}
                       </div>
                     )
                   }
                   return (
-                    <div key={p.name} className={`entry-wrap${note === id ? ' on' : ''}`}>
+                    <div key={p.name} className={`entry-wrap${note === id ? ' on' : ''}`} hidden={hide}>
                       <button type="button" className="entry project" style={style} aria-expanded={note === id} onClick={toggle(id)}>
                         {body}
                       </button>
@@ -157,6 +174,23 @@ export function Explorer({ work, folders }: { work: Job[]; folders: Folder[] }) 
                     </div>
                   )
                 })}
+                {rest > 0 && (
+                  <button
+                    type="button"
+                    className="folder-more"
+                    aria-expanded={showAll}
+                    onClick={() => {
+                      // Put away a card that is about to be hidden with its row.
+                      if (showAll && note?.startsWith(`${folder.name}/`)) setNote(null)
+                      setAll({ ...all, [folder.name]: !showAll })
+                    }}
+                  >
+                    <span className="folder-caret" aria-hidden="true">
+                      {showAll ? '–' : '+'}
+                    </span>
+                    {showAll ? 'show fewer' : `${rest} more`}
+                  </button>
+                )}
               </div>
             </div>
           )
@@ -196,7 +230,11 @@ function Note({
           {rows.map((row) => (
             <div key={row.value} className="note-row">
               <span className="note-key">{row.key}</span>
-              <span className={row.accent ? 'note-accent' : undefined}>{row.value}</span>
+              {row.list && row.list.length > LIST_SHOWN + 2 ? (
+                <LongList items={row.list} />
+              ) : (
+                <span className={row.accent ? 'note-accent' : undefined}>{row.value}</span>
+              )}
             </div>
           ))}
           <div className="note-foot">
@@ -214,5 +252,21 @@ function Note({
         </div>
       </div>
     </div>
+  )
+}
+
+/** A long run of names: the first few, then the rest on request. */
+function LongList({ items }: { items: string[] }) {
+  const [all, setAll] = useState(false)
+  const rest = items.length - LIST_SHOWN
+  return (
+    <span>
+      {items.slice(0, LIST_SHOWN).join(', ')}
+      {/* The rest stay in the page, hidden, for search and find-in-page. */}
+      <span hidden={!all}>, {items.slice(LIST_SHOWN).join(', ')}</span>{' '}
+      <button type="button" className="note-more" aria-expanded={all} onClick={() => setAll(!all)}>
+        {all ? 'show fewer' : `+ ${rest} more`}
+      </button>
+    </span>
   )
 }

@@ -655,6 +655,29 @@ a.card:focus-visible {
 .folder-items[hidden] {
   display: none;
 }
+.folder-items .project[hidden],
+.folder-items .entry-wrap[hidden] {
+  display: none;
+}
+/* "+ 4 more" under a long folder, in the folders' own hand. */
+.folder-more {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 8px 0 4px;
+  font-size: 14px;
+  color: var(--text-3);
+  cursor: pointer;
+  transition: color 150ms ease;
+}
+.note-more {
+  font-size: 14px;
+  color: var(--text-3);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 150ms ease;
+}
 @keyframes entry-in {
   from {
     opacity: 0;
@@ -986,6 +1009,8 @@ a.card:focus-visible {
   .block-more:hover,
   .note-close:hover,
   .school-more:hover,
+  .folder-more:hover,
+  .note-more:hover,
   .folder:hover .folder-name,
   .footer a:hover {
     color: var(--text);
