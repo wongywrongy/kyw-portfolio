@@ -50,7 +50,14 @@
       "Bitdeer AI"
     ],
     "sponsors": [
+      "Annapurna Labs",
+      "Anthropic",
+      "Hyphenate",
       "SpacetimeDB",
+      "Fetch AI",
+      "Microsoft",
+      "Supercell",
+      "Visa",
       "Armadin",
       "Bitdeer"
     ],
@@ -70,6 +77,19 @@
       "MongoDB",
       "Gemini",
       "CRS Credit API"
+    ],
+    "sponsors": [
+      "Major League Hacking",
+      "JFFVentures",
+      "Meta",
+      "IBM",
+      "Backboard",
+      "Medsender",
+      "Broxi AI",
+      "Actian",
+      "CRS",
+      "Upstreman",
+      "Shipyard"
     ],
     "href": "https://sfhacks26.vercel.app/"
   },
